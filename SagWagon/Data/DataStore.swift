@@ -37,7 +37,7 @@ actor DataStore {
         // Section 7: 384 dimensions, cosine, no encoding, 4 centroids probed in full.
         var vector = VectorIndexConfiguration(expression: "embedding", dimensions: 384, centroids: 4)
         vector.metric = .cosine
-        vector.encoding = .none()
+        vector.encoding = .none
         vector.numProbes = 4
         try phrases.createIndex(withName: vectorIndexName, config: vector)
         try phrases.createIndex(withName: ftsIndexName, config: FullTextIndexConfiguration(["text"]))

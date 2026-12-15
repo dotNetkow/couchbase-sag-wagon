@@ -17,6 +17,10 @@ public struct RankedGuide: Equatable, Sendable {
     public var distance: Double
     /// The phrase that matched best, for the debug screen.
     public var matchedPhrase: String
+
+    public init(guideId: String, distance: Double, matchedPhrase: String) {
+        self.guideId = guideId; self.distance = distance; self.matchedPhrase = matchedPhrase
+    }
 }
 
 public struct SearchConfig: Equatable, Sendable {

@@ -42,7 +42,7 @@ autonomous run Matt asked for on 2026-12-15 (see `inception.md`) and Matt has no
 
 ## D-006 Vector index settings
 
-- 384 dims, cosine, `encoding = .none()`, 4 centroids, `numProbes = 4`; query
+- 384 dims, cosine, `encoding = .none`, 4 centroids, `numProbes = 4`; query
   `APPROX_VECTOR_DISTANCE(embedding, $vector, "COSINE", 4)`, `LIMIT 15`, group by guide, top 3.
 - Approved by: section 7 (Matt).
 - **VERIFY index used and trained:** query plan printed by

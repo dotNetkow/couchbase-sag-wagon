@@ -330,7 +330,7 @@ final class AppModel: ObservableObject {
         let guideCount = guides.count
         checks.append(ReadinessCheck(title: "Guides on this phone", ok: guideCount >= 40, detail: "\(guideCount) guides"))
         if let store, let embedder {
-            let stats = (try? await store.phraseStats(modelId: embedder.modelId)) ?? (0, 0)
+            let stats = (try? await store.phraseStats(modelId: embedder.modelId)) ?? (total: 0, embedded: 0)
             let expected = guides.values.reduce(0) { $0 + $1.phrases.count }
             checks.append(ReadinessCheck(title: "Every phrase embedded", ok: stats.embedded == expected && expected > 0,
                                          detail: "\(stats.embedded) of \(expected)"))
