@@ -15,6 +15,9 @@ jobs:
       - name: swift test
         working-directory: Packages/SagCore
         run: swift test 2>&1 | tee core-tests.log
+      - name: Publish failures as annotations
+        if: always()
+        run: grep -E "error|failed|passed|Executed" Packages/SagCore/core-tests.log | tail -60 | python3 .github/annotate.py notice core-tests
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: core-tests-log, path: Packages/SagCore/core-tests.log }
@@ -35,6 +38,12 @@ jobs:
           CUT=$(grep -o 'calibratedCutoff: Double = [0-9.]*' Packages/SagCore/Sources/SagCore/SearchRanking.swift | awk '{print $NF}')
           python tools/search_eval/eval.py --cutoff "$CUT" --out search-eval-python-appcutoff.md
           cat search-eval-python-appcutoff.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish as annotations
+        if: always()
+        run: |
+          for f in search-eval-python.md search-eval-python-appcutoff.md; do
+            [ -f "$f" ] && python3 .github/annotate.py notice "$f" < "$f"
+          done
       - uses: actions/upload-artifact@v4
         with: { name: search-eval-python, path: "search-eval-python*.md" }
 
@@ -77,6 +86,12 @@ jobs:
             echo '```'
             echo "App size:"; du -sh $(find ~/Library/Developer/Xcode/DerivedData -name "SagWagon.app" -type d | head -1) || true
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish results as annotations
+        if: always()
+        run: |
+          grep -E "^(M0|SEARCH)\|" ios-test.log | python3 .github/annotate.py notice ios-results || true
+          grep -E "error:|failed|FAILED|Fatal|\*\* (BUILD|TEST)" ios-test.log | grep -v "^\s*$" | head -80 | python3 .github/annotate.py notice ios-errors || true
+          du -sh $(find ~/Library/Developer/Xcode/DerivedData -name "SagWagon.app" -type d | head -1) 2>/dev/null | python3 .github/annotate.py notice app-size || true
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ios-test-log, path: ios-test.log }
