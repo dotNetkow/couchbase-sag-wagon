@@ -29,7 +29,7 @@ g("flat-tube-replace", "Replace a flat inner tube",
    "Roll the bead back on with your thumbs, finishing at the valve. Check no tube is pinched under the bead.",
    "Inflate to riding pressure. Refit the wheel, close the brake, and spin it to check."],
   ["my tire is flat", "tire lost all its air", "riding on the rim", "slow leak in the rear tire",
-   "tire feels squishy and low", "need to change a tube"], parts=["spare tube"])
+   "tire feels squishy and low", "need to change a tube", "rear wheel is going flat", "front tire is deflated"], parts=["spare tube"])
 
 g("flat-tubeless-plug", "Plug a tubeless tire",
   "A tubeless tire has a hole that sealant can't close.", "ride_on", 10,
@@ -42,7 +42,7 @@ g("flat-tubeless-plug", "Plug a tubeless tire",
    "Inflate. If it still leaks, add a second plug next to the first.",
    "Trim the plug ends only if they are very long. Check pressure again after a few miles."],
   ["sealant is leaking from the tread", "tubeless tire losing air", "tubeless puncture won't seal",
-   "hissing from my tubeless tire", "need to plug a hole in the tire"], parts=["tubeless plug"])
+   "hissing from my tubeless tire", "need to plug a hole in the tire", "liquid sealant squirting out of the tire", "tubeless tire spitting milky fluid"], parts=["tubeless plug"])
 
 g("tire-sidewall-cut", "Boot a cut tire",
   "The tire casing is cut, so a new tube would push out through the gap.", "ride_easy", 15,
@@ -54,7 +54,7 @@ g("tire-sidewall-cut", "Boot a cut tire",
    "Inflate slowly to a little below normal pressure. Watch the cut. Nothing should bulge.",
    "Ride easy to the next stop and replace the tire. Request SAG if it bulges again."],
   ["gash in the side of the tire", "tube sticking out through the tire", "tire casing is torn",
-   "big cut in my tire", "tire has a hernia"], parts=["tire boot"])
+   "big cut in my tire", "tire has a hernia", "the tire has a tear and the tube shows", "bubble on the tire sidewall"], parts=["tire boot"])
 
 g("valve-wont-inflate", "Valve won't take air",
   "The pump won't push air in, or air rushes back out at the valve.", "ride_on", 5,
@@ -66,7 +66,7 @@ g("valve-wont-inflate", "Valve won't take air",
    "If the valve stem is torn from the tube, replace the tube.",
    "Take the pump head straight off, then screw the little nut closed."],
   ["pump won't put air in", "air hisses out at the valve", "valve stuck closed",
-   "presta valve is not working", "pump head keeps popping off"])
+   "presta valve is not working", "pump head keeps popping off", "can't get any air into the tube", "valve core is loose"])
 
 g("repeat-flat-find-cause", "Find what keeps flatting you",
   "You've had more than one flat and need to find the cause before the next tube.", "ride_on", 15,
@@ -78,7 +78,7 @@ g("repeat-flat-find-cause", "Find what keeps flatting you",
    "Cover exposed spoke holes with tape or a boot.",
    "Remove the cause, then fit the new tube and inflate to full pressure."],
   ["flatted again right after fixing it", "keep getting flats", "another puncture on the same wheel",
-   "tubes keep going flat", "something in my tire keeps puncturing it"], parts=["spare tube"])
+   "tubes keep going flat", "something in my tire keeps puncturing it", "flatted again for the second time today", "every new tube goes flat"], parts=["spare tube"])
 
 g("pinch-flat", "Fix a pinch flat",
   "Hitting an edge squeezed the tube against the rim and cut two slits.", "ride_on", 15,
@@ -90,7 +90,7 @@ g("pinch-flat", "Fix a pinch flat",
    "Inflate to full pressure. Low pressure is the usual cause of a pinch flat.",
    "Ride around the next sharp edge rather than over it."],
   ["snakebite puncture", "flat after hitting a rock hard", "two slits in the tube",
-   "bottomed out on a bump and lost air", "rim smacked the edge of the road"], parts=["spare tube"])
+   "bottomed out on a bump and lost air", "rim smacked the edge of the road", "two small cuts in the tube after a hard hit", "flat right after slamming into an edge"], parts=["spare tube"])
 
 g("co2-inflator-use", "Use a CO2 inflator",
   "How to fill a tire with a CO2 cartridge without wasting it.", "ride_on", 3,
@@ -102,7 +102,7 @@ g("co2-inflator-use", "Use a CO2 inflator",
    "Check the tire by squeezing it. Stop when it is firm.",
    "CO2 leaks out of tubes within a day. Top up with air at the finish."],
   ["how do I use a co2 cartridge", "co2 canister for the tire", "inflate with a cartridge",
-   "my co2 head is confusing", "fill the tire fast"], parts=["CO2 cartridge"])
+   "my co2 head is confusing", "fill the tire fast", "out of air and only have a co2 cartridge"], parts=["CO2 cartridge"])
 
 g("broken-spoke", "Ride home on a broken spoke",
   "A spoke snapped. The wheel will be weaker and may rub.", "ride_easy", 10,
@@ -114,7 +114,7 @@ g("broken-spoke", "Ride home on a broken spoke",
    "Check that you still have brakes on the other wheel.",
    "Ride easy to the next stop. Request SAG if the rim hits the frame."],
   ["spoke snapped", "loose wire flapping in my wheel", "metal rod broke in the rear wheel",
-   "heard a twang from the wheel", "spoke is dangling"])
+   "heard a twang from the wheel", "spoke is dangling", "spoke popped and the wheel rubs"])
 
 g("wheel-out-of-true", "Straighten a wobbly wheel",
   "The rim moves left and right as it turns and may rub the brake.", "ride_easy", 10,
@@ -126,7 +126,7 @@ g("wheel-out-of-true", "Straighten a wobbly wheel",
    "Don't chase perfection. You only need it to clear the brake and frame.",
    "Ride easy to the next stop. Request SAG if the rim hits the frame."],
   ["rim moves left and right", "wheel is bent", "rim rubs the brake pad on one spot",
-   "wheel is not straight anymore", "taco'd wheel"])
+   "wheel is not straight anymore", "taco'd wheel", "rim wobbling as it spins", "wheel has a wiggle in it"])
 
 g("loose-wheel-axle", "Wheel is loose in the frame",
   "The wheel shifts in the dropouts. It could come out.", "do_not_ride", 5,
@@ -138,7 +138,7 @@ g("loose-wheel-axle", "Wheel is loose in the frame",
    "If the axle, dropout or lever is damaged, or the wheel still moves, keep it off the road.",
    SAG],
   ["wheel shifts sideways when I lean", "quick release came open", "thru axle is loose",
-   "wheel clunks in the dropouts", "the hub is not tight in the frame"])
+   "wheel clunks in the dropouts", "the hub is not tight in the frame", "axle came loose"])
 
 g("tire-bead-not-seated", "Tire won't sit right on the rim",
   "After a fix, the tire bulges or dips in places and the wheel feels lumpy.", "ride_on", 5,
@@ -150,7 +150,7 @@ g("tire-bead-not-seated", "Tire won't sit right on the rim",
    "Where the line dips, deflate and massage that spot again.",
    "Inflate to full pressure and spin to check."],
   ["tire is lumpy after changing it", "bead is not sitting in the rim", "tire hops up and down when rolling",
-   "tire line is uneven around the rim", "wheel feels like an egg"])
+   "tire line is uneven around the rim", "wheel feels like an egg", "tire looks uneven after fixing a flat"])
 
 # ---------------- Chain and drivetrain ----------------
 g("chain-drop-inner", "Chain falls off toward the frame",
@@ -163,7 +163,7 @@ g("chain-drop-inner", "Chain falls off toward the frame",
    "If it keeps happening, the inner limit screw on the front derailleur is too loose.",
    "Turn the L screw a quarter turn clockwise and test the shift again."],
   ["chain drops off the small ring", "chain falls to the inside", "chain fell between the ring and the frame",
-   "dropped my chain shifting to the little ring", "chain slipped off the inner chainring"])
+   "dropped my chain shifting to the little ring", "chain slipped off the inner chainring", "chain derails toward the bottom bracket"])
 
 g("chain-drop-outer", "Chain falls off past the big ring",
   "The chain jumps off the big front chainring on the crank side.", "ride_on", 5,
@@ -175,7 +175,7 @@ g("chain-drop-outer", "Chain falls off past the big ring",
    "If it repeats, the outer limit screw on the front derailleur is too loose.",
    "Turn the H screw a quarter turn clockwise and test the shift again."],
   ["chain jumped off the big ring", "chain fell off toward the crank", "chain overshoots the large chainring",
-   "chain dropped to the outside", "chain came off over the top"])
+   "chain dropped to the outside", "chain came off over the top", "chain unshipped past the big chainring"])
 
 g("broken-chain", "Fix a broken chain",
   "The chain has snapped or a link has come apart.", "ride_easy", 15,
@@ -188,7 +188,7 @@ g("broken-chain", "Fix a broken chain",
    "Check the link moves freely. A shorter chain may not reach the biggest cogs, so avoid big-big gears.",
    "Ride easy to the next stop."],
   ["chain broke", "chain came apart", "chain link split open", "chain is in two pieces",
-   "pedals spin freely and the chain is on the ground"], parts=["quick link"])
+   "pedals spin freely and the chain is on the ground", "chain link broke while climbing"], parts=["quick link"])
 
 g("chain-skipping", "Chain skips under load",
   "Pedaling hard makes the chain jump or slip on the cogs.", "ride_easy", 10,
@@ -200,7 +200,7 @@ g("chain-skipping", "Chain skips under load",
    "Ride easy and stay seated on climbs. Standing hard can make it slip suddenly.",
    "Have a mechanic check chain and cog wear at the next stop."],
   ["chain slips when I stand up", "chain jumps on the cassette", "slipping under hard pedaling",
-   "pedal drops suddenly when I push", "drivetrain slips on climbs"])
+   "pedal drops suddenly when I push", "drivetrain slips on climbs", "chain jumps when I put power down"])
 
 g("rear-shifting-misaligned", "Rear gears shift badly",
   "The rear derailleur hesitates, makes noise, or shifts on its own.", "ride_on", 5,
@@ -211,7 +211,7 @@ g("rear-shifting-misaligned", "Rear gears shift badly",
    "Shift through all gears. Adjust in quarter turns until it is quiet.",
    "Check the derailleur cable isn't caught on anything."],
   ["rear derailleur needs adjusting", "ticking noise in the back gears", "gears change by themselves",
-   "shifting is slow in the rear", "chain won't settle on a cog"])
+   "shifting is slow in the rear", "chain won't settle on a cog", "back derailleur is out of adjustment"])
 
 g("bent-derailleur-hanger", "Bent derailleur hanger",
   "A knock bent the part that holds the rear derailleur. Shifting is off and it may hit the spokes.", "ride_easy", 10,
@@ -223,7 +223,7 @@ g("bent-derailleur-hanger", "Bent derailleur hanger",
    "Stay in the middle and smaller gears.",
    "Ride easy to the next stop. Request SAG if it touches the spokes."],
   ["derailleur got knocked and bent", "dropped the bike on the drive side", "derailleur is crooked",
-   "hanger is bent", "derailleur hangs at an angle toward the wheel"])
+   "hanger is bent", "derailleur hangs at an angle toward the wheel", "crashed and now the gears are off", "laid the bike down and shifting went wrong", "derailleur got hit and now it skips gears"])
 
 g("derailleur-in-spokes", "Derailleur caught in the spokes",
   "The rear derailleur went into the wheel. Often it breaks the hanger or spokes.", "do_not_ride", 10,
@@ -235,7 +235,7 @@ g("derailleur-in-spokes", "Derailleur caught in the spokes",
    "If you can, zip tie the derailleur and chain out of the way so the wheel rolls freely.",
    SAG],
   ["derailleur went into the wheel", "rear mech is tangled in the spokes", "loud crunch and the back wheel locked",
-   "derailleur ripped off", "rear wheel stopped and the mech is mangled"])
+   "derailleur ripped off", "rear wheel stopped and the mech is mangled", "rear derailleur got pulled into the wheel"])
 
 g("front-derailleur-rub", "Front derailleur rubs the chain",
   "The chain scrapes the front derailleur cage.", "ride_on", 5,
@@ -246,7 +246,7 @@ g("front-derailleur-rub", "Front derailleur rubs the chain",
    "If it rubs everywhere, turn the front barrel adjuster a quarter turn and try again.",
    "Electronic shifting usually trims by itself. Shift to a better gear combination."],
   ["chain scrapes the front derailleur", "rubbing noise from the front mech", "chain touching the cage up front",
-   "front shifting buzzes", "chain hits the derailleur when pedaling"])
+   "front shifting buzzes", "chain hits the derailleur when pedaling", "chain grinding against the front mech", "noise from the front derailleur in the big ring"])
 
 g("broken-shift-cable", "Shift cable snapped",
   "A rear or front cable broke, so the derailleur is stuck in one gear.", "ride_easy", 10,
@@ -258,7 +258,7 @@ g("broken-shift-cable", "Shift cable snapped",
    "Tuck the loose cable end away from the spokes.",
    "Ride easy to the next stop."],
   ["shift cable broke", "lever has no tension", "stuck in my hardest gear",
-   "derailleur won't move when I click", "cable inside the shifter snapped"])
+   "derailleur won't move when I click", "cable inside the shifter snapped", "shift lever has gone slack", "shifter clicks but the gears don't change"])
 
 g("electronic-shifting-dead", "Electronic shifting stopped",
   "Electronic gears don't respond.", "ride_easy", 5,
@@ -270,7 +270,7 @@ g("electronic-shifting-dead", "Electronic shifting stopped",
    "If the battery is dead, choose a middle gear if possible and ride easy.",
    "Charge or swap the battery at the next stop."],
   ["electronic gears dead", "di2 not responding", "wireless shifters don't work", "derailleur battery is flat",
-   "clicking the shifter does nothing on my electric groupset"])
+   "clicking the shifter does nothing on my electric groupset", "pressing the shift button doesn't move the derailleur"])
 
 g("dry-squeaky-chain", "Squeaky dry chain",
   "The chain chirps and squeaks because it's dry.", "ride_on", 5,
@@ -281,7 +281,7 @@ g("dry-squeaky-chain", "Squeaky dry chain",
    "Wipe off extra lube so it doesn't collect dirt.",
    "No lube? Ask at the next stop. A dry chain is noisy but rideable."],
   ["chain is squeaking", "chirping noise every pedal stroke", "drivetrain sounds dry",
-   "chain needs oil", "squeal from the chain after the rain"])
+   "chain needs oil", "squeal from the chain after the rain", "chain is chirping and squealing"])
 
 g("jammed-chain", "Chain jammed between parts",
   "The chain is wedged between the ring and the frame, or between cogs.", "ride_on", 10,
@@ -293,7 +293,7 @@ g("jammed-chain", "Chain jammed between parts",
    "Check for twisted or bent links before riding.",
    "Lift the wheel and run through the gears to check."],
   ["chain is stuck and won't turn", "chain wedged in the frame", "cranks locked and the chain is caught",
-   "chain got sucked in", "chain trapped between the crank and frame"])
+   "chain got sucked in", "chain trapped between the crank and frame", "chain is wedged and the cranks won't move"])
 
 g("loose-crank-arm", "Loose crank arm",
   "A crank wobbles or clicks. It could come off.", "do_not_ride", 5,
@@ -304,7 +304,7 @@ g("loose-crank-arm", "Loose crank arm",
    "If the crank arm has already moved on the spindle, or you can't tighten it, don't ride.",
    SAG],
   ["crank arm wobbles", "left crank is coming off", "crank bolt is loose",
-   "the pedal arm moves on the axle", "crank shifted on the spindle"])
+   "the pedal arm moves on the axle", "crank shifted on the spindle", "crank arm clunks every pedal stroke"])
 
 g("clicking-bottom-bracket", "Clicking from the bottom bracket",
   "A click or creak each pedal stroke from the bottom of the frame.", "ride_easy", 5,
@@ -316,7 +316,7 @@ g("clicking-bottom-bracket", "Clicking from the bottom bracket",
    "If the cranks have play side to side, it's the bottom bracket. Ride easy and have it checked.",
    "Request SAG if the cranks feel loose."],
   ["creaking every pedal stroke", "clicking near the cranks", "noise from the bottom bracket",
-   "tick sound when I push the pedals", "creak under the frame when I stand"])
+   "tick sound when I push the pedals", "creak under the frame when I stand", "clicking from the cranks when climbing"])
 
 # ---------------- Brakes ----------------
 g("rim-brake-rub", "Rim brake rubs the wheel",
@@ -328,7 +328,7 @@ g("rim-brake-rub", "Rim brake rubs the wheel",
    "Use the centering screw on the side of the caliper to move it away from the rubbing pad.",
    "If the rim is wobbly, see the guide for wobbly wheels."],
   ["brake pad drags on the rim", "wheel won't spin freely, caliper brake", "rim brake is uncentered",
-   "one brake pad touches the rim", "the caliper is too close to the rim"])
+   "one brake pad touches the rim", "the caliper is too close to the rim", "rhythmic rubbing noise from the rim"])
 
 g("disc-brake-rub", "Disc brake rubs",
   "A disc brake rotor touches a pad as the wheel turns.", "ride_on", 5,
@@ -339,7 +339,7 @@ g("disc-brake-rub", "Disc brake rubs",
    "Tighten the bolts while holding the lever, a little at a time on each.",
    "If the rotor is bent, gently straighten it with your fingers. Don't touch braking surfaces with oily hands."],
   ["disc rotor rubbing", "tinging noise from the disc brake", "rotor touches the pad",
-   "brake disc is dragging", "swish swish noise from the brakes"])
+   "brake disc is dragging", "swish swish noise from the brakes", "brake is touching and makes a whooshing noise each turn", "rhythmic rubbing from the disc"])
 
 g("brake-lever-no-resistance", "Brake lever pulls to the bar",
   "The brake lever has little or no resistance. The brake won't stop you.", "do_not_ride", 5,
@@ -351,7 +351,7 @@ g("brake-lever-no-resistance", "Brake lever pulls to the bar",
    "Walk the bike. Use the other brake only to move it to safety.",
    SAG],
   ["brake lever is spongy", "brakes stopped working", "lever squeezes all the way in",
-   "can't stop the bike", "no braking power"])
+   "can't stop the bike", "no braking power", "brake lever is soft and does nothing"])
 
 g("brake-cable-snapped", "Brake cable snapped",
   "A brake cable broke, so that brake doesn't work at all.", "do_not_ride", 5,
@@ -362,7 +362,7 @@ g("brake-cable-snapped", "Brake cable snapped",
    "Do not ride with one brake on an organized ride.",
    SAG],
   ["brake wire broke", "brake cable came loose", "brake does nothing and the cable is hanging",
-   "rear brake cable frayed and snapped", "lost my front brake cable"])
+   "rear brake cable frayed and snapped", "lost my front brake cable", "brake cable is broken"])
 
 g("disc-pads-worn", "Disc pads worn out",
   "The disc pads are down to metal. They grind and won't stop the bike.", "do_not_ride", 5,
@@ -373,7 +373,7 @@ g("disc-pads-worn", "Disc pads worn out",
    "If you carry spare pads and know how to fit them, you can swap them. Ask the SAG team to check it.",
    SAG],
   ["brakes grinding metal on metal", "disc pads are gone", "brake pads worn through",
-   "harsh scraping when braking", "brakes barely slow me down and grind"])
+   "harsh scraping when braking", "brakes barely slow me down and grind", "brake pads are worn out"])
 
 g("squealing-brakes", "Squealing brakes",
   "The brakes howl or squeal but still stop the bike.", "ride_on", 5,
@@ -384,7 +384,7 @@ g("squealing-brakes", "Squealing brakes",
    "Do a few firm stops from moderate speed to bed in the pads.",
    "Have a mechanic look at the next stop if it continues."],
   ["brakes squeal loudly", "howling sound when I brake", "squeaking brakes after the rain",
-   "screech from the brakes", "brakes are noisy but working"])
+   "screech from the brakes", "brakes are noisy but working", "brakes scream when I slow down"])
 
 # ---------------- Cockpit and contact points ----------------
 g("loose-headset", "Loose headset",
@@ -398,7 +398,7 @@ g("loose-headset", "Loose headset",
    "If the knock doesn't go away, or the steering feels wrong, don't ride.",
    SAG],
   ["fork knocks in the frame", "steering has play", "headset rattles", "front feels loose when braking",
-   "handlebars wiggle back and forth"])
+   "handlebars wiggle back and forth", "knocking from the fork when braking", "clunking in the head tube"])
 
 g("handlebar-slipping", "Handlebar slipping",
   "The bars rotate in the stem or the stem turns on the fork.", "do_not_ride", 10,
@@ -411,7 +411,7 @@ g("handlebar-slipping", "Handlebar slipping",
    "Test hard. If anything still moves, it's not safe.",
    SAG],
   ["handlebars rotated down", "bars turned in the stem", "stem twisted on the fork",
-   "handlebar moves when I lean on it", "steering is not lined up with the wheel"])
+   "handlebar moves when I lean on it", "steering is not lined up with the wheel", "bars slip when I push on the hoods"])
 
 g("seatpost-slipping", "Seat post sliding down",
   "The seat post slowly drops into the frame.", "ride_on", 5,
@@ -422,7 +422,7 @@ g("seatpost-slipping", "Seat post sliding down",
    "Tighten the clamp. Carbon frames need less force than you think. Snug, then a bit more.",
    "Check after a few miles."],
   ["saddle dropped lower", "seatpost slides into the frame", "my saddle height keeps going down",
-   "seat post clamp is loose", "saddle is lower than when I started"])
+   "seat post clamp is loose", "saddle is lower than when I started", "saddle slowly slides down while riding"])
 
 g("saddle-loose-or-tilted", "Saddle loose or tilted",
   "The saddle tips or rocks on the seat post.", "ride_on", 5,
@@ -433,7 +433,7 @@ g("saddle-loose-or-tilted", "Saddle loose or tilted",
    "Tighten the bolts evenly, swapping between them.",
    "Push down on the front and back of the saddle to check it doesn't move."],
   ["saddle tipped backward", "seat is wobbly", "saddle angle changed",
-   "seat rocks when I sit", "saddle clamp bolt came loose"])
+   "seat rocks when I sit", "saddle clamp bolt came loose", "front of the saddle tilts up"])
 
 g("loose-cleat", "Loose cleat",
   "A shoe cleat has loosened. Your foot moves when clipped in.", "ride_easy", 5,
@@ -444,7 +444,7 @@ g("loose-cleat", "Loose cleat",
    "If a bolt is missing, tighten the others hard and ride easy.",
    "Clip in and out a few times to check."],
   ["cleat came loose", "cleat bolt fell out", "foot rotates on the pedal",
-   "my cleat moved on the shoe sole", "cleat screws are loose"])
+   "my cleat moved on the shoe sole", "cleat screws are loose", "cleat is twisting on my shoe"])
 
 g("cleat-stuck-in-pedal", "Can't unclip from a pedal",
   "Your shoe won't release from the pedal.", "ride_easy", 5,
@@ -456,7 +456,7 @@ g("cleat-stuck-in-pedal", "Can't unclip from a pedal",
    "Back off the pedal's tension screw to make release easier.",
    "Clean mud or grit out of the cleat and pedal."],
   ["stuck in my clipless pedals", "cleat won't release", "can't unclip", "foot locked in the pedal",
-   "pedal won't let go of my shoe"])
+   "pedal won't let go of my shoe", "shoe is locked into the clipless pedal"])
 
 g("loose-pedal", "Loose pedal",
   "A pedal is coming unscrewed from the crank.", "do_not_ride", 5,
@@ -468,7 +468,7 @@ g("loose-pedal", "Loose pedal",
    "If the crank threads are stripped or the pedal body is broken, don't ride.",
    SAG],
   ["pedal is unscrewing", "pedal fell off", "pedal wobbles on the crank",
-   "pedal spindle is loose", "pedal threads are stripped"])
+   "pedal spindle is loose", "pedal threads are stripped", "pedal is coming off the crank"])
 
 g("cracked-frame-or-fork", "Possible crack in frame or fork",
   "A crack, dent or crunch in the frame or fork. It could fail without warning.", "do_not_ride", 5,
@@ -480,7 +480,7 @@ g("cracked-frame-or-fork", "Possible crack in frame or fork",
    "Do not ride it, even slowly.",
    SAG],
   ["crack in the frame", "fork looks damaged", "frame has a split", "carbon frame cracked after the crash",
-   "hairline crack near the head tube"])
+   "hairline crack near the head tube", "crack in the paint on the frame", "the frame might be cracked", "split near the bottom bracket"])
 
 g("rattling-accessory", "Something is rattling",
   "A loose bottle cage, light, bag or fender makes noise.", "ride_on", 5,
@@ -491,6 +491,6 @@ g("rattling-accessory", "Something is rattling",
    "Zip tie anything that's broken, away from the wheels.",
    "Check the quick releases. They should be firm."],
   ["bottle cage is loose", "something is clanking on my bike", "rattle on every bump",
-   "light mount is loose", "fender is buzzing"])
+   "light mount is loose", "fender is buzzing", "loose part rattling on the frame"])
 
 SLUGS = [x["slug"] for x in G]

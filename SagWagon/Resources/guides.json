@@ -9,7 +9,9 @@
       "riding on the rim",
       "slow leak in the rear tire",
       "tire feels squishy and low",
-      "need to change a tube"
+      "need to change a tube",
+      "rear wheel is going flat",
+      "front tire is deflated"
     ],
     "steps": [
       "Shift to the smallest rear cog, open the brake if it has a quick release, and take the wheel off.",
@@ -40,7 +42,9 @@
       "tubeless tire losing air",
       "tubeless puncture won't seal",
       "hissing from my tubeless tire",
-      "need to plug a hole in the tire"
+      "need to plug a hole in the tire",
+      "liquid sealant squirting out of the tire",
+      "tubeless tire spitting milky fluid"
     ],
     "steps": [
       "Spin the wheel with the hole at the bottom for a few seconds so sealant reaches it.",
@@ -71,7 +75,9 @@
       "tube sticking out through the tire",
       "tire casing is torn",
       "big cut in my tire",
-      "tire has a hernia"
+      "tire has a hernia",
+      "the tire has a tear and the tube shows",
+      "bubble on the tire sidewall"
     ],
     "steps": [
       "Let all the air out and take the tire off one side of the rim.",
@@ -102,7 +108,9 @@
       "air hisses out at the valve",
       "valve stuck closed",
       "presta valve is not working",
-      "pump head keeps popping off"
+      "pump head keeps popping off",
+      "can't get any air into the tube",
+      "valve core is loose"
     ],
     "steps": [
       "For a Presta valve, unscrew the small nut on top all the way. Press it once to free it.",
@@ -129,7 +137,9 @@
       "keep getting flats",
       "another puncture on the same wheel",
       "tubes keep going flat",
-      "something in my tire keeps puncturing it"
+      "something in my tire keeps puncturing it",
+      "flatted again for the second time today",
+      "every new tube goes flat"
     ],
     "steps": [
       "Pump a little air into the dead tube and listen for the hiss to find the hole.",
@@ -159,7 +169,9 @@
       "flat after hitting a rock hard",
       "two slits in the tube",
       "bottomed out on a bump and lost air",
-      "rim smacked the edge of the road"
+      "rim smacked the edge of the road",
+      "two small cuts in the tube after a hard hit",
+      "flat right after slamming into an edge"
     ],
     "steps": [
       "Take the wheel out and check the rim edge for dents or cracks. Request SAG if the rim is cracked.",
@@ -189,7 +201,8 @@
       "co2 canister for the tire",
       "inflate with a cartridge",
       "my co2 head is confusing",
-      "fill the tire fast"
+      "fill the tire fast",
+      "out of air and only have a co2 cartridge"
     ],
     "steps": [
       "Make sure the tire bead is seated and the valve is open.",
@@ -220,7 +233,8 @@
       "loose wire flapping in my wheel",
       "metal rod broke in the rear wheel",
       "heard a twang from the wheel",
-      "spoke is dangling"
+      "spoke is dangling",
+      "spoke popped and the wheel rubs"
     ],
     "steps": [
       "Find the broken spoke. Wrap it around a neighbor spoke or tape it so it can't flap.",
@@ -248,7 +262,9 @@
       "wheel is bent",
       "rim rubs the brake pad on one spot",
       "wheel is not straight anymore",
-      "taco'd wheel"
+      "taco'd wheel",
+      "rim wobbling as it spins",
+      "wheel has a wiggle in it"
     ],
     "steps": [
       "Lift the wheel and spin it. Use the brake pad as a guide to see where the rim moves.",
@@ -275,7 +291,8 @@
       "quick release came open",
       "thru axle is loose",
       "wheel clunks in the dropouts",
-      "the hub is not tight in the frame"
+      "the hub is not tight in the frame",
+      "axle came loose"
     ],
     "steps": [
       "Stop well off the road. Do not ride this bike.",
@@ -302,7 +319,8 @@
       "bead is not sitting in the rim",
       "tire hops up and down when rolling",
       "tire line is uneven around the rim",
-      "wheel feels like an egg"
+      "wheel feels like an egg",
+      "tire looks uneven after fixing a flat"
     ],
     "steps": [
       "Let most of the air out.",
@@ -329,7 +347,8 @@
       "chain falls to the inside",
       "chain fell between the ring and the frame",
       "dropped my chain shifting to the little ring",
-      "chain slipped off the inner chainring"
+      "chain slipped off the inner chainring",
+      "chain derails toward the bottom bracket"
     ],
     "steps": [
       "Stop pedaling at once so the chain doesn't jam between ring and frame.",
@@ -356,7 +375,8 @@
       "chain fell off toward the crank",
       "chain overshoots the large chainring",
       "chain dropped to the outside",
-      "chain came off over the top"
+      "chain came off over the top",
+      "chain unshipped past the big chainring"
     ],
     "steps": [
       "Stop pedaling.",
@@ -383,7 +403,8 @@
       "chain came apart",
       "chain link split open",
       "chain is in two pieces",
-      "pedals spin freely and the chain is on the ground"
+      "pedals spin freely and the chain is on the ground",
+      "chain link broke while climbing"
     ],
     "steps": [
       "Get the chain off the bike and find the broken link.",
@@ -414,7 +435,8 @@
       "chain jumps on the cassette",
       "slipping under hard pedaling",
       "pedal drops suddenly when I push",
-      "drivetrain slips on climbs"
+      "drivetrain slips on climbs",
+      "chain jumps when I put power down"
     ],
     "steps": [
       "Check for a stiff link. Pedal backward slowly and watch the chain pass the rear derailleur.",
@@ -441,7 +463,8 @@
       "ticking noise in the back gears",
       "gears change by themselves",
       "shifting is slow in the rear",
-      "chain won't settle on a cog"
+      "chain won't settle on a cog",
+      "back derailleur is out of adjustment"
     ],
     "steps": [
       "Shift to a middle cog and pedal. Listen for ticking.",
@@ -467,7 +490,10 @@
       "dropped the bike on the drive side",
       "derailleur is crooked",
       "hanger is bent",
-      "derailleur hangs at an angle toward the wheel"
+      "derailleur hangs at an angle toward the wheel",
+      "crashed and now the gears are off",
+      "laid the bike down and shifting went wrong",
+      "derailleur got hit and now it skips gears"
     ],
     "steps": [
       "Look at the rear derailleur from behind. The cogs and the derailleur pulleys should be in a straight vertical line.",
@@ -494,7 +520,8 @@
       "rear mech is tangled in the spokes",
       "loud crunch and the back wheel locked",
       "derailleur ripped off",
-      "rear wheel stopped and the mech is mangled"
+      "rear wheel stopped and the mech is mangled",
+      "rear derailleur got pulled into the wheel"
     ],
     "steps": [
       "Stop well off the road. Do not ride this bike.",
@@ -521,7 +548,9 @@
       "rubbing noise from the front mech",
       "chain touching the cage up front",
       "front shifting buzzes",
-      "chain hits the derailleur when pedaling"
+      "chain hits the derailleur when pedaling",
+      "chain grinding against the front mech",
+      "noise from the front derailleur in the big ring"
     ],
     "steps": [
       "Note which front ring and rear cog you're in when it rubs.",
@@ -547,7 +576,9 @@
       "lever has no tension",
       "stuck in my hardest gear",
       "derailleur won't move when I click",
-      "cable inside the shifter snapped"
+      "cable inside the shifter snapped",
+      "shift lever has gone slack",
+      "shifter clicks but the gears don't change"
     ],
     "steps": [
       "With a rear break, the chain falls to the smallest cog, which is a very hard gear.",
@@ -574,7 +605,8 @@
       "di2 not responding",
       "wireless shifters don't work",
       "derailleur battery is flat",
-      "clicking the shifter does nothing on my electric groupset"
+      "clicking the shifter does nothing on my electric groupset",
+      "pressing the shift button doesn't move the derailleur"
     ],
     "steps": [
       "Check the derailleur battery or the main battery. Many have a light that flashes when you press a button.",
@@ -601,7 +633,8 @@
       "chirping noise every pedal stroke",
       "drivetrain sounds dry",
       "chain needs oil",
-      "squeal from the chain after the rain"
+      "squeal from the chain after the rain",
+      "chain is chirping and squealing"
     ],
     "steps": [
       "Wipe the chain with a rag or glove to remove grit.",
@@ -628,7 +661,8 @@
       "chain wedged in the frame",
       "cranks locked and the chain is caught",
       "chain got sucked in",
-      "chain trapped between the crank and frame"
+      "chain trapped between the crank and frame",
+      "chain is wedged and the cranks won't move"
     ],
     "steps": [
       "Stop pedaling. Pushing harder makes it worse.",
@@ -655,7 +689,8 @@
       "left crank is coming off",
       "crank bolt is loose",
       "the pedal arm moves on the axle",
-      "crank shifted on the spindle"
+      "crank shifted on the spindle",
+      "crank arm clunks every pedal stroke"
     ],
     "steps": [
       "Stop well off the road. Do not ride this bike.",
@@ -681,7 +716,8 @@
       "clicking near the cranks",
       "noise from the bottom bracket",
       "tick sound when I push the pedals",
-      "creak under the frame when I stand"
+      "creak under the frame when I stand",
+      "clicking from the cranks when climbing"
     ],
     "steps": [
       "Check where it comes from. Pedal standing, then seated, then coast.",
@@ -708,7 +744,8 @@
       "wheel won't spin freely, caliper brake",
       "rim brake is uncentered",
       "one brake pad touches the rim",
-      "the caliper is too close to the rim"
+      "the caliper is too close to the rim",
+      "rhythmic rubbing noise from the rim"
     ],
     "steps": [
       "Spin the wheel and look at which pad touches.",
@@ -734,7 +771,9 @@
       "tinging noise from the disc brake",
       "rotor touches the pad",
       "brake disc is dragging",
-      "swish swish noise from the brakes"
+      "swish swish noise from the brakes",
+      "brake is touching and makes a whooshing noise each turn",
+      "rhythmic rubbing from the disc"
     ],
     "steps": [
       "Check the wheel is fully seated and the axle is tight. This fixes most disc rub.",
@@ -760,7 +799,8 @@
       "brakes stopped working",
       "lever squeezes all the way in",
       "can't stop the bike",
-      "no braking power"
+      "no braking power",
+      "brake lever is soft and does nothing"
     ],
     "steps": [
       "Stop well off the road. Do not ride this bike.",
@@ -787,7 +827,8 @@
       "brake cable came loose",
       "brake does nothing and the cable is hanging",
       "rear brake cable frayed and snapped",
-      "lost my front brake cable"
+      "lost my front brake cable",
+      "brake cable is broken"
     ],
     "steps": [
       "Stop well off the road. Do not ride this bike.",
@@ -813,7 +854,8 @@
       "disc pads are gone",
       "brake pads worn through",
       "harsh scraping when braking",
-      "brakes barely slow me down and grind"
+      "brakes barely slow me down and grind",
+      "brake pads are worn out"
     ],
     "steps": [
       "Stop well off the road. Do not ride this bike.",
@@ -839,7 +881,8 @@
       "howling sound when I brake",
       "squeaking brakes after the rain",
       "screech from the brakes",
-      "brakes are noisy but working"
+      "brakes are noisy but working",
+      "brakes scream when I slow down"
     ],
     "steps": [
       "Check that the brakes still stop you firmly. If not, see the guide for a lever with no resistance.",
@@ -866,7 +909,9 @@
       "steering has play",
       "headset rattles",
       "front feels loose when braking",
-      "handlebars wiggle back and forth"
+      "handlebars wiggle back and forth",
+      "knocking from the fork when braking",
+      "clunking in the head tube"
     ],
     "steps": [
       "Stop well off the road. Do not ride this bike.",
@@ -894,7 +939,8 @@
       "bars turned in the stem",
       "stem twisted on the fork",
       "handlebar moves when I lean on it",
-      "steering is not lined up with the wheel"
+      "steering is not lined up with the wheel",
+      "bars slip when I push on the hoods"
     ],
     "steps": [
       "Stop well off the road. Do not ride this bike.",
@@ -922,7 +968,8 @@
       "seatpost slides into the frame",
       "my saddle height keeps going down",
       "seat post clamp is loose",
-      "saddle is lower than when I started"
+      "saddle is lower than when I started",
+      "saddle slowly slides down while riding"
     ],
     "steps": [
       "Mark the right height with tape, or use the old line of dirt on the post.",
@@ -948,7 +995,8 @@
       "seat is wobbly",
       "saddle angle changed",
       "seat rocks when I sit",
-      "saddle clamp bolt came loose"
+      "saddle clamp bolt came loose",
+      "front of the saddle tilts up"
     ],
     "steps": [
       "Find the bolts under the saddle on the seat post head.",
@@ -974,7 +1022,8 @@
       "cleat bolt fell out",
       "foot rotates on the pedal",
       "my cleat moved on the shoe sole",
-      "cleat screws are loose"
+      "cleat screws are loose",
+      "cleat is twisting on my shoe"
     ],
     "steps": [
       "Unclip and look at the cleat. Check for missing bolts.",
@@ -1000,7 +1049,8 @@
       "cleat won't release",
       "can't unclip",
       "foot locked in the pedal",
-      "pedal won't let go of my shoe"
+      "pedal won't let go of my shoe",
+      "shoe is locked into the clipless pedal"
     ],
     "steps": [
       "Lean on something safe or put the other foot down.",
@@ -1027,7 +1077,8 @@
       "pedal fell off",
       "pedal wobbles on the crank",
       "pedal spindle is loose",
-      "pedal threads are stripped"
+      "pedal threads are stripped",
+      "pedal is coming off the crank"
     ],
     "steps": [
       "Stop well off the road. Do not ride this bike.",
@@ -1054,7 +1105,10 @@
       "fork looks damaged",
       "frame has a split",
       "carbon frame cracked after the crash",
-      "hairline crack near the head tube"
+      "hairline crack near the head tube",
+      "crack in the paint on the frame",
+      "the frame might be cracked",
+      "split near the bottom bracket"
     ],
     "steps": [
       "Stop well off the road. Do not ride this bike.",
@@ -1081,7 +1135,8 @@
       "something is clanking on my bike",
       "rattle on every bump",
       "light mount is loose",
-      "fender is buzzing"
+      "fender is buzzing",
+      "loose part rattling on the frame"
     ],
     "steps": [
       "Ride slowly over a bump and listen for where it's coming from.",
