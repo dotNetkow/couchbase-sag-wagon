@@ -1,0 +1,1102 @@
+[
+  {
+    "_id": "guide::flat-tube-replace",
+    "title": "Replace a flat inner tube",
+    "summary": "The tire has lost air and the wheel has an inner tube.",
+    "phrases": [
+      "my tire is flat",
+      "tire lost all its air",
+      "riding on the rim",
+      "slow leak in the rear tire",
+      "tire feels squishy and low",
+      "need to change a tube"
+    ],
+    "steps": [
+      "Shift to the smallest rear cog, open the brake if it has a quick release, and take the wheel off.",
+      "Let out any air left. Push the tire bead into the rim's center channel all the way around.",
+      "Hook one lever under the bead opposite the valve, then a second lever a hand's width away. Slide it around.",
+      "Pull the old tube out. Run your fingers carefully around the inside of the tire to find anything sharp.",
+      "Put a little air in the new tube so it holds its shape. Put the valve in first, then tuck the tube in.",
+      "Roll the bead back on with your thumbs, finishing at the valve. Check no tube is pinched under the bead.",
+      "Inflate to riding pressure. Refit the wheel, close the brake, and spin it to check."
+    ],
+    "tools": [
+      "tire levers",
+      "mini pump or CO2"
+    ],
+    "requiredParts": [
+      "spare tube"
+    ],
+    "minutes": 15,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::flat-tubeless-plug",
+    "title": "Plug a tubeless tire",
+    "summary": "A tubeless tire has a hole that sealant can't close.",
+    "phrases": [
+      "sealant is leaking from the tread",
+      "tubeless tire losing air",
+      "tubeless puncture won't seal",
+      "hissing from my tubeless tire",
+      "need to plug a hole in the tire"
+    ],
+    "steps": [
+      "Spin the wheel with the hole at the bottom for a few seconds so sealant reaches it.",
+      "If air or sealant is still escaping, find the hole. Pull out any thorn, glass or wire.",
+      "Load a plug strip into the insertion tool.",
+      "Push the tool straight into the hole until about a third of the plug is left outside.",
+      "Pull the tool straight out. The plug stays in the tire.",
+      "Inflate. If it still leaks, add a second plug next to the first.",
+      "Trim the plug ends only if they are very long. Check pressure again after a few miles."
+    ],
+    "tools": [
+      "tubeless plug kit",
+      "mini pump or CO2"
+    ],
+    "requiredParts": [
+      "tubeless plug"
+    ],
+    "minutes": 10,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::tire-sidewall-cut",
+    "title": "Boot a cut tire",
+    "summary": "The tire casing is cut, so a new tube would push out through the gap.",
+    "phrases": [
+      "gash in the side of the tire",
+      "tube sticking out through the tire",
+      "tire casing is torn",
+      "big cut in my tire",
+      "tire has a hernia"
+    ],
+    "steps": [
+      "Let all the air out and take the tire off one side of the rim.",
+      "Find the cut from the inside. If the tube is poking through it, that is the problem.",
+      "Lay a tire boot over the cut on the inside of the casing. Folded paper money or a gel wrapper works.",
+      "Hold the boot in place, put the tube back in, and refit the bead.",
+      "Inflate slowly to a little below normal pressure. Watch the cut. Nothing should bulge.",
+      "Ride easy to the next stop and replace the tire. Request SAG if it bulges again."
+    ],
+    "tools": [
+      "tire boot or folded cash or energy bar wrapper",
+      "tire levers",
+      "mini pump or CO2"
+    ],
+    "requiredParts": [
+      "tire boot"
+    ],
+    "minutes": 15,
+    "rideability": "ride_easy",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::valve-wont-inflate",
+    "title": "Valve won't take air",
+    "summary": "The pump won't push air in, or air rushes back out at the valve.",
+    "phrases": [
+      "pump won't put air in",
+      "air hisses out at the valve",
+      "valve stuck closed",
+      "presta valve is not working",
+      "pump head keeps popping off"
+    ],
+    "steps": [
+      "For a Presta valve, unscrew the small nut on top all the way. Press it once to free it.",
+      "Push the pump head straight on, far enough to cover the threads. Lock the lever.",
+      "Pump with the valve held straight. A bent valve stem lets air leak past the head.",
+      "If air hisses from the valve core, tighten the core with the valve tool or fingers.",
+      "If the valve stem is torn from the tube, replace the tube.",
+      "Take the pump head straight off, then screw the little nut closed."
+    ],
+    "tools": [
+      "mini pump or CO2"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::repeat-flat-find-cause",
+    "title": "Find what keeps flatting you",
+    "summary": "You've had more than one flat and need to find the cause before the next tube.",
+    "phrases": [
+      "flatted again right after fixing it",
+      "keep getting flats",
+      "another puncture on the same wheel",
+      "tubes keep going flat",
+      "something in my tire keeps puncturing it"
+    ],
+    "steps": [
+      "Pump a little air into the dead tube and listen for the hiss to find the hole.",
+      "Line the tube up with the tire, valve at the valve hole. The hole in the tube points to the trouble spot.",
+      "If the hole is on the outside, search the tire there. Look for a tiny wire or glass shard.",
+      "If the hole is on the rim side, check the rim tape. An exposed spoke hole will keep cutting tubes.",
+      "Cover exposed spoke holes with tape or a boot.",
+      "Remove the cause, then fit the new tube and inflate to full pressure."
+    ],
+    "tools": [
+      "tire levers",
+      "mini pump"
+    ],
+    "requiredParts": [
+      "spare tube"
+    ],
+    "minutes": 15,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::pinch-flat",
+    "title": "Fix a pinch flat",
+    "summary": "Hitting an edge squeezed the tube against the rim and cut two slits.",
+    "phrases": [
+      "snakebite puncture",
+      "flat after hitting a rock hard",
+      "two slits in the tube",
+      "bottomed out on a bump and lost air",
+      "rim smacked the edge of the road"
+    ],
+    "steps": [
+      "Take the wheel out and check the rim edge for dents or cracks. Request SAG if the rim is cracked.",
+      "Remove the tube. Pinch cuts come in a pair, like a snakebite.",
+      "Check the tire sidewall for a cut at the same spot.",
+      "Fit a new tube carefully so it is not twisted.",
+      "Inflate to full pressure. Low pressure is the usual cause of a pinch flat.",
+      "Ride around the next sharp edge rather than over it."
+    ],
+    "tools": [
+      "tire levers",
+      "mini pump or CO2"
+    ],
+    "requiredParts": [
+      "spare tube"
+    ],
+    "minutes": 15,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::co2-inflator-use",
+    "title": "Use a CO2 inflator",
+    "summary": "How to fill a tire with a CO2 cartridge without wasting it.",
+    "phrases": [
+      "how do I use a co2 cartridge",
+      "co2 canister for the tire",
+      "inflate with a cartridge",
+      "my co2 head is confusing",
+      "fill the tire fast"
+    ],
+    "steps": [
+      "Make sure the tire bead is seated and the valve is open.",
+      "Screw the cartridge into the head. Some heads pierce it right away, so be ready.",
+      "Hold the cartridge with a glove or wrapper. It gets very cold.",
+      "Press the head firmly onto the valve and release gas in short bursts.",
+      "Check the tire by squeezing it. Stop when it is firm.",
+      "CO2 leaks out of tubes within a day. Top up with air at the finish."
+    ],
+    "tools": [
+      "CO2 inflator head",
+      "CO2 cartridge",
+      "glove or wrapper"
+    ],
+    "requiredParts": [
+      "CO2 cartridge"
+    ],
+    "minutes": 3,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::broken-spoke",
+    "title": "Ride home on a broken spoke",
+    "summary": "A spoke snapped. The wheel will be weaker and may rub.",
+    "phrases": [
+      "spoke snapped",
+      "loose wire flapping in my wheel",
+      "metal rod broke in the rear wheel",
+      "heard a twang from the wheel",
+      "spoke is dangling"
+    ],
+    "steps": [
+      "Find the broken spoke. Wrap it around a neighbor spoke or tape it so it can't flap.",
+      "Spin the wheel and see whether the rim hits the brake or frame.",
+      "If it rubs a rim brake, open the brake's quick release.",
+      "If you carry a spoke wrench, loosen the spokes on either side of the gap a half turn to pull the rim straight.",
+      "Check that you still have brakes on the other wheel.",
+      "Ride easy to the next stop. Request SAG if the rim hits the frame."
+    ],
+    "tools": [
+      "zip ties or tape",
+      "spoke wrench if you carry one"
+    ],
+    "requiredParts": [],
+    "minutes": 10,
+    "rideability": "ride_easy",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::wheel-out-of-true",
+    "title": "Straighten a wobbly wheel",
+    "summary": "The rim moves left and right as it turns and may rub the brake.",
+    "phrases": [
+      "rim moves left and right",
+      "wheel is bent",
+      "rim rubs the brake pad on one spot",
+      "wheel is not straight anymore",
+      "taco'd wheel"
+    ],
+    "steps": [
+      "Lift the wheel and spin it. Use the brake pad as a guide to see where the rim moves.",
+      "Squeeze pairs of spokes to find one that is very loose. A loose spoke is usually the cause.",
+      "With a spoke wrench, tighten that spoke a quarter turn at a time. Check after each turn.",
+      "Without a spoke wrench, open a rim brake so it doesn't rub.",
+      "Don't chase perfection. You only need it to clear the brake and frame.",
+      "Ride easy to the next stop. Request SAG if the rim hits the frame."
+    ],
+    "tools": [
+      "spoke wrench if you carry one"
+    ],
+    "requiredParts": [],
+    "minutes": 10,
+    "rideability": "ride_easy",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::loose-wheel-axle",
+    "title": "Wheel is loose in the frame",
+    "summary": "The wheel shifts in the dropouts. It could come out.",
+    "phrases": [
+      "wheel shifts sideways when I lean",
+      "quick release came open",
+      "thru axle is loose",
+      "wheel clunks in the dropouts",
+      "the hub is not tight in the frame"
+    ],
+    "steps": [
+      "Stop well off the road. Do not ride this bike.",
+      "Check the quick release lever or thru-axle. If it is open or missing, that is the cause.",
+      "Seat the wheel fully in the dropouts with the bike's weight on it.",
+      "Close the lever firmly or tighten the thru-axle by hand.",
+      "If the axle, dropout or lever is damaged, or the wheel still moves, keep it off the road.",
+      "Tap Request SAG. Wait somewhere visible and safe for the driver."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "do_not_ride",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::tire-bead-not-seated",
+    "title": "Tire won't sit right on the rim",
+    "summary": "After a fix, the tire bulges or dips in places and the wheel feels lumpy.",
+    "phrases": [
+      "tire is lumpy after changing it",
+      "bead is not sitting in the rim",
+      "tire hops up and down when rolling",
+      "tire line is uneven around the rim",
+      "wheel feels like an egg"
+    ],
+    "steps": [
+      "Let most of the air out.",
+      "Push the valve up into the tire so the tube isn't trapped under the bead.",
+      "Work around the wheel, squeezing the tire and pushing the bead into the center of the rim.",
+      "Inflate slowly to about half pressure. Look for the thin line on the tire sidewall. It should be an even distance from the rim all the way round.",
+      "Where the line dips, deflate and massage that spot again.",
+      "Inflate to full pressure and spin to check."
+    ],
+    "tools": [
+      "mini pump"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::chain-drop-inner",
+    "title": "Chain falls off toward the frame",
+    "summary": "The chain drops past the smallest front chainring onto the frame.",
+    "phrases": [
+      "chain drops off the small ring",
+      "chain falls to the inside",
+      "chain fell between the ring and the frame",
+      "dropped my chain shifting to the little ring",
+      "chain slipped off the inner chainring"
+    ],
+    "steps": [
+      "Stop pedaling at once so the chain doesn't jam between ring and frame.",
+      "Shift the front to the small ring.",
+      "Lift the chain onto the bottom of the small ring with your fingers.",
+      "Lift the rear wheel and turn the pedals forward slowly so the chain climbs on.",
+      "If it keeps happening, the inner limit screw on the front derailleur is too loose.",
+      "Turn the L screw a quarter turn clockwise and test the shift again."
+    ],
+    "tools": [
+      "small screwdriver or multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::chain-drop-outer",
+    "title": "Chain falls off past the big ring",
+    "summary": "The chain jumps off the big front chainring on the crank side.",
+    "phrases": [
+      "chain jumped off the big ring",
+      "chain fell off toward the crank",
+      "chain overshoots the large chainring",
+      "chain dropped to the outside",
+      "chain came off over the top"
+    ],
+    "steps": [
+      "Stop pedaling.",
+      "Hook the chain back onto the top of the big ring with your fingers.",
+      "Lift the rear wheel and turn the pedals forward so it settles.",
+      "Check the chain isn't twisted or bent.",
+      "If it repeats, the outer limit screw on the front derailleur is too loose.",
+      "Turn the H screw a quarter turn clockwise and test the shift again."
+    ],
+    "tools": [
+      "small screwdriver or multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::broken-chain",
+    "title": "Fix a broken chain",
+    "summary": "The chain has snapped or a link has come apart.",
+    "phrases": [
+      "chain broke",
+      "chain came apart",
+      "chain link split open",
+      "chain is in two pieces",
+      "pedals spin freely and the chain is on the ground"
+    ],
+    "steps": [
+      "Get the chain off the bike and find the broken link.",
+      "Use the chain tool to push out the damaged link so both ends are narrow inner links.",
+      "Route the chain back through the derailleurs.",
+      "Join the two ends with a quick link. Pull hard on the pedal with the brake on to snap it shut.",
+      "Without a quick link, rejoin with the chain tool, pressing the pin until it sticks out equally on both sides.",
+      "Check the link moves freely. A shorter chain may not reach the biggest cogs, so avoid big-big gears.",
+      "Ride easy to the next stop."
+    ],
+    "tools": [
+      "chain tool",
+      "quick link"
+    ],
+    "requiredParts": [
+      "quick link"
+    ],
+    "minutes": 15,
+    "rideability": "ride_easy",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::chain-skipping",
+    "title": "Chain skips under load",
+    "summary": "Pedaling hard makes the chain jump or slip on the cogs.",
+    "phrases": [
+      "chain slips when I stand up",
+      "chain jumps on the cassette",
+      "slipping under hard pedaling",
+      "pedal drops suddenly when I push",
+      "drivetrain slips on climbs"
+    ],
+    "steps": [
+      "Check for a stiff link. Pedal backward slowly and watch the chain pass the rear derailleur.",
+      "If a link kinks, flex it side to side with your fingers until it moves freely.",
+      "Try a small quarter turn of the barrel adjuster on the rear derailleur.",
+      "If it only skips on worn favorite cogs, use other gears.",
+      "Ride easy and stay seated on climbs. Standing hard can make it slip suddenly.",
+      "Have a mechanic check chain and cog wear at the next stop."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 10,
+    "rideability": "ride_easy",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::rear-shifting-misaligned",
+    "title": "Rear gears shift badly",
+    "summary": "The rear derailleur hesitates, makes noise, or shifts on its own.",
+    "phrases": [
+      "rear derailleur needs adjusting",
+      "ticking noise in the back gears",
+      "gears change by themselves",
+      "shifting is slow in the rear",
+      "chain won't settle on a cog"
+    ],
+    "steps": [
+      "Shift to a middle cog and pedal. Listen for ticking.",
+      "If it is slow shifting to bigger cogs, turn the barrel adjuster on the derailleur or shifter counterclockwise a half turn.",
+      "If it is slow shifting to smaller cogs, turn it clockwise a half turn.",
+      "Shift through all gears. Adjust in quarter turns until it is quiet.",
+      "Check the derailleur cable isn't caught on anything."
+    ],
+    "tools": [
+      "none, uses the barrel adjuster"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::bent-derailleur-hanger",
+    "title": "Bent derailleur hanger",
+    "summary": "A knock bent the part that holds the rear derailleur. Shifting is off and it may hit the spokes.",
+    "phrases": [
+      "derailleur got knocked and bent",
+      "dropped the bike on the drive side",
+      "derailleur is crooked",
+      "hanger is bent",
+      "derailleur hangs at an angle toward the wheel"
+    ],
+    "steps": [
+      "Look at the rear derailleur from behind. The cogs and the derailleur pulleys should be in a straight vertical line.",
+      "If it tilts toward the wheel, don't shift into the biggest cogs. It could catch the spokes.",
+      "If you know how, gently bend it back by hand with the wheel in. Take your time.",
+      "Use the barrel adjuster to tune it a little.",
+      "Stay in the middle and smaller gears.",
+      "Ride easy to the next stop. Request SAG if it touches the spokes."
+    ],
+    "tools": [
+      "none"
+    ],
+    "requiredParts": [],
+    "minutes": 10,
+    "rideability": "ride_easy",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::derailleur-in-spokes",
+    "title": "Derailleur caught in the spokes",
+    "summary": "The rear derailleur went into the wheel. Often it breaks the hanger or spokes.",
+    "phrases": [
+      "derailleur went into the wheel",
+      "rear mech is tangled in the spokes",
+      "loud crunch and the back wheel locked",
+      "derailleur ripped off",
+      "rear wheel stopped and the mech is mangled"
+    ],
+    "steps": [
+      "Stop well off the road. Do not ride this bike.",
+      "Do not force the pedals. Undo the quick release or thru-axle and ease the wheel out.",
+      "Pull the derailleur out of the spokes gently.",
+      "Check for broken spokes, a snapped hanger and a twisted chain.",
+      "If you can, zip tie the derailleur and chain out of the way so the wheel rolls freely.",
+      "Tap Request SAG. Wait somewhere visible and safe for the driver."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 10,
+    "rideability": "do_not_ride",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::front-derailleur-rub",
+    "title": "Front derailleur rubs the chain",
+    "summary": "The chain scrapes the front derailleur cage.",
+    "phrases": [
+      "chain scrapes the front derailleur",
+      "rubbing noise from the front mech",
+      "chain touching the cage up front",
+      "front shifting buzzes",
+      "chain hits the derailleur when pedaling"
+    ],
+    "steps": [
+      "Note which front ring and rear cog you're in when it rubs.",
+      "Avoid cross-chaining. Big front ring with biggest rear cogs, or small with smallest, causes rub.",
+      "Many shifters have a half click trim position. Nudge the front shifter lightly.",
+      "If it rubs everywhere, turn the front barrel adjuster a quarter turn and try again.",
+      "Electronic shifting usually trims by itself. Shift to a better gear combination."
+    ],
+    "tools": [
+      "none, uses trim or barrel adjuster"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::broken-shift-cable",
+    "title": "Shift cable snapped",
+    "summary": "A rear or front cable broke, so the derailleur is stuck in one gear.",
+    "phrases": [
+      "shift cable broke",
+      "lever has no tension",
+      "stuck in my hardest gear",
+      "derailleur won't move when I click",
+      "cable inside the shifter snapped"
+    ],
+    "steps": [
+      "With a rear break, the chain falls to the smallest cog, which is a very hard gear.",
+      "Lift the rear wheel. Turn the high limit screw on the rear derailleur clockwise to push the chain to a middle cog.",
+      "Turn the pedals as you go, so the chain moves over.",
+      "With a front break, the chain falls to the small ring, which is easy. Leave it.",
+      "Tuck the loose cable end away from the spokes.",
+      "Ride easy to the next stop."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 10,
+    "rideability": "ride_easy",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::electronic-shifting-dead",
+    "title": "Electronic shifting stopped",
+    "summary": "Electronic gears don't respond.",
+    "phrases": [
+      "electronic gears dead",
+      "di2 not responding",
+      "wireless shifters don't work",
+      "derailleur battery is flat",
+      "clicking the shifter does nothing on my electric groupset"
+    ],
+    "steps": [
+      "Check the derailleur battery or the main battery. Many have a light that flashes when you press a button.",
+      "Wake the system by spinning the cranks and pressing a shift button.",
+      "Check the shifter coin battery if your system uses one.",
+      "Unplug and replug any wire you can reach, then retry.",
+      "If the battery is dead, choose a middle gear if possible and ride easy.",
+      "Charge or swap the battery at the next stop."
+    ],
+    "tools": [
+      "none"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_easy",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::dry-squeaky-chain",
+    "title": "Squeaky dry chain",
+    "summary": "The chain chirps and squeaks because it's dry.",
+    "phrases": [
+      "chain is squeaking",
+      "chirping noise every pedal stroke",
+      "drivetrain sounds dry",
+      "chain needs oil",
+      "squeal from the chain after the rain"
+    ],
+    "steps": [
+      "Wipe the chain with a rag or glove to remove grit.",
+      "Pedal backward and put one drop of lube on each roller.",
+      "Spin the cranks for a few turns.",
+      "Wipe off extra lube so it doesn't collect dirt.",
+      "No lube? Ask at the next stop. A dry chain is noisy but rideable."
+    ],
+    "tools": [
+      "chain lube if you carry it",
+      "rag"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::jammed-chain",
+    "title": "Chain jammed between parts",
+    "summary": "The chain is wedged between the ring and the frame, or between cogs.",
+    "phrases": [
+      "chain is stuck and won't turn",
+      "chain wedged in the frame",
+      "cranks locked and the chain is caught",
+      "chain got sucked in",
+      "chain trapped between the crank and frame"
+    ],
+    "steps": [
+      "Stop pedaling. Pushing harder makes it worse.",
+      "Shift so the derailleurs are in a relaxed position.",
+      "Pull the rear derailleur cage forward to slacken the chain.",
+      "Work the chain out the way it went in, gently rocking the cranks backward.",
+      "Check for twisted or bent links before riding.",
+      "Lift the wheel and run through the gears to check."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 10,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::loose-crank-arm",
+    "title": "Loose crank arm",
+    "summary": "A crank wobbles or clicks. It could come off.",
+    "phrases": [
+      "crank arm wobbles",
+      "left crank is coming off",
+      "crank bolt is loose",
+      "the pedal arm moves on the axle",
+      "crank shifted on the spindle"
+    ],
+    "steps": [
+      "Stop well off the road. Do not ride this bike.",
+      "Rock the crank arm side to side. A clunk at each pedal stroke means it's loose.",
+      "If the arm has pinch bolts, tighten them evenly in turns. Only do this if you carry the right size tool.",
+      "If the crank arm has already moved on the spindle, or you can't tighten it, don't ride.",
+      "Tap Request SAG. Wait somewhere visible and safe for the driver."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "do_not_ride",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::clicking-bottom-bracket",
+    "title": "Clicking from the bottom bracket",
+    "summary": "A click or creak each pedal stroke from the bottom of the frame.",
+    "phrases": [
+      "creaking every pedal stroke",
+      "clicking near the cranks",
+      "noise from the bottom bracket",
+      "tick sound when I push the pedals",
+      "creak under the frame when I stand"
+    ],
+    "steps": [
+      "Check where it comes from. Pedal standing, then seated, then coast.",
+      "Check the pedals are tight and the cleats are tight.",
+      "Check chainring bolts with the multi-tool.",
+      "Check the saddle rails and seat post. Clicks travel through the frame.",
+      "If the cranks have play side to side, it's the bottom bracket. Ride easy and have it checked.",
+      "Request SAG if the cranks feel loose."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_easy",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::rim-brake-rub",
+    "title": "Rim brake rubs the wheel",
+    "summary": "A rim brake pad drags on the rim.",
+    "phrases": [
+      "brake pad drags on the rim",
+      "wheel won't spin freely, caliper brake",
+      "rim brake is uncentered",
+      "one brake pad touches the rim",
+      "the caliper is too close to the rim"
+    ],
+    "steps": [
+      "Spin the wheel and look at which pad touches.",
+      "Check the brake quick release is closed and the wheel is centered in the frame.",
+      "Loosen the brake mounting bolt, squeeze the lever, and tighten while holding it.",
+      "Use the centering screw on the side of the caliper to move it away from the rubbing pad.",
+      "If the rim is wobbly, see the guide for wobbly wheels."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::disc-brake-rub",
+    "title": "Disc brake rubs",
+    "summary": "A disc brake rotor touches a pad as the wheel turns.",
+    "phrases": [
+      "disc rotor rubbing",
+      "tinging noise from the disc brake",
+      "rotor touches the pad",
+      "brake disc is dragging",
+      "swish swish noise from the brakes"
+    ],
+    "steps": [
+      "Check the wheel is fully seated and the axle is tight. This fixes most disc rub.",
+      "Look through the caliper at the gap on each side of the rotor.",
+      "Loosen the two caliper mounting bolts slightly. Squeeze the brake lever and hold it.",
+      "Tighten the bolts while holding the lever, a little at a time on each.",
+      "If the rotor is bent, gently straighten it with your fingers. Don't touch braking surfaces with oily hands."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::brake-lever-no-resistance",
+    "title": "Brake lever pulls to the bar",
+    "summary": "The brake lever has little or no resistance. The brake won't stop you.",
+    "phrases": [
+      "brake lever is spongy",
+      "brakes stopped working",
+      "lever squeezes all the way in",
+      "can't stop the bike",
+      "no braking power"
+    ],
+    "steps": [
+      "Stop well off the road. Do not ride this bike.",
+      "For a rim brake, check the quick release is closed and the cable is attached.",
+      "For a hydraulic brake, look for fluid on the caliper or hose. A leak can't be fixed on the road.",
+      "Pumping a hydraulic lever a few times can bring it back, but do not trust it.",
+      "Walk the bike. Use the other brake only to move it to safety.",
+      "Tap Request SAG. Wait somewhere visible and safe for the driver."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "do_not_ride",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::brake-cable-snapped",
+    "title": "Brake cable snapped",
+    "summary": "A brake cable broke, so that brake doesn't work at all.",
+    "phrases": [
+      "brake wire broke",
+      "brake cable came loose",
+      "brake does nothing and the cable is hanging",
+      "rear brake cable frayed and snapped",
+      "lost my front brake cable"
+    ],
+    "steps": [
+      "Stop well off the road. Do not ride this bike.",
+      "Coil or tape the loose cable so it can't catch in a wheel.",
+      "You still have one brake. Use it only to walk or roll the bike to safety.",
+      "Do not ride with one brake on an organized ride.",
+      "Tap Request SAG. Wait somewhere visible and safe for the driver."
+    ],
+    "tools": [
+      "none"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "do_not_ride",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::disc-pads-worn",
+    "title": "Disc pads worn out",
+    "summary": "The disc pads are down to metal. They grind and won't stop the bike.",
+    "phrases": [
+      "brakes grinding metal on metal",
+      "disc pads are gone",
+      "brake pads worn through",
+      "harsh scraping when braking",
+      "brakes barely slow me down and grind"
+    ],
+    "steps": [
+      "Stop well off the road. Do not ride this bike.",
+      "Look into the caliper. If the pad material is thinner than a coin, it's worn out.",
+      "Metal on metal destroys the rotor and doesn't stop the bike.",
+      "If you carry spare pads and know how to fit them, you can swap them. Ask the SAG team to check it.",
+      "Tap Request SAG. Wait somewhere visible and safe for the driver."
+    ],
+    "tools": [
+      "none"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "do_not_ride",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::squealing-brakes",
+    "title": "Squealing brakes",
+    "summary": "The brakes howl or squeal but still stop the bike.",
+    "phrases": [
+      "brakes squeal loudly",
+      "howling sound when I brake",
+      "squeaking brakes after the rain",
+      "screech from the brakes",
+      "brakes are noisy but working"
+    ],
+    "steps": [
+      "Check that the brakes still stop you firmly. If not, see the guide for a lever with no resistance.",
+      "For rim brakes, wipe the rim braking surface with a wet rag to clear grit.",
+      "For disc brakes, don't spray anything on the rotor. Squeal after rain usually clears.",
+      "Do a few firm stops from moderate speed to bed in the pads.",
+      "Have a mechanic look at the next stop if it continues."
+    ],
+    "tools": [
+      "water bottle",
+      "rag"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::loose-headset",
+    "title": "Loose headset",
+    "summary": "The fork knocks in the frame when braking or on bumps.",
+    "phrases": [
+      "fork knocks in the frame",
+      "steering has play",
+      "headset rattles",
+      "front feels loose when braking",
+      "handlebars wiggle back and forth"
+    ],
+    "steps": [
+      "Stop well off the road. Do not ride this bike.",
+      "Squeeze the front brake and rock the bike forward and back. A knock at the front means the headset is loose.",
+      "Loosen the stem's side bolts a little.",
+      "Tighten the top cap bolt a quarter turn until the knock stops but the bars still turn freely.",
+      "Line up the stem with the wheel and tighten the side bolts evenly and firmly.",
+      "If the knock doesn't go away, or the steering feels wrong, don't ride.",
+      "Tap Request SAG. Wait somewhere visible and safe for the driver."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 10,
+    "rideability": "do_not_ride",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::handlebar-slipping",
+    "title": "Handlebar slipping",
+    "summary": "The bars rotate in the stem or the stem turns on the fork.",
+    "phrases": [
+      "handlebars rotated down",
+      "bars turned in the stem",
+      "stem twisted on the fork",
+      "handlebar moves when I lean on it",
+      "steering is not lined up with the wheel"
+    ],
+    "steps": [
+      "Stop well off the road. Do not ride this bike.",
+      "Check if the bar rotates in the stem, or if the stem turns away from the wheel.",
+      "Line everything up again.",
+      "Tighten the stem faceplate bolts in a cross pattern a little at a time.",
+      "For a twisted stem, tighten the two side bolts evenly.",
+      "Test hard. If anything still moves, it's not safe.",
+      "Tap Request SAG. Wait somewhere visible and safe for the driver."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 10,
+    "rideability": "do_not_ride",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::seatpost-slipping",
+    "title": "Seat post sliding down",
+    "summary": "The seat post slowly drops into the frame.",
+    "phrases": [
+      "saddle dropped lower",
+      "seatpost slides into the frame",
+      "my saddle height keeps going down",
+      "seat post clamp is loose",
+      "saddle is lower than when I started"
+    ],
+    "steps": [
+      "Mark the right height with tape, or use the old line of dirt on the post.",
+      "Loosen the seat post clamp.",
+      "Raise the post to the mark and line up the saddle with the top tube.",
+      "Tighten the clamp. Carbon frames need less force than you think. Snug, then a bit more.",
+      "Check after a few miles."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::saddle-loose-or-tilted",
+    "title": "Saddle loose or tilted",
+    "summary": "The saddle tips or rocks on the seat post.",
+    "phrases": [
+      "saddle tipped backward",
+      "seat is wobbly",
+      "saddle angle changed",
+      "seat rocks when I sit",
+      "saddle clamp bolt came loose"
+    ],
+    "steps": [
+      "Find the bolts under the saddle on the seat post head.",
+      "Loosen them enough to move the saddle.",
+      "Set the top of the saddle level, or tilted slightly down at the front.",
+      "Tighten the bolts evenly, swapping between them.",
+      "Push down on the front and back of the saddle to check it doesn't move."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::loose-cleat",
+    "title": "Loose cleat",
+    "summary": "A shoe cleat has loosened. Your foot moves when clipped in.",
+    "phrases": [
+      "cleat came loose",
+      "cleat bolt fell out",
+      "foot rotates on the pedal",
+      "my cleat moved on the shoe sole",
+      "cleat screws are loose"
+    ],
+    "steps": [
+      "Unclip and look at the cleat. Check for missing bolts.",
+      "Line up the cleat with the marks it left on the sole.",
+      "Tighten each bolt a little at a time.",
+      "If a bolt is missing, tighten the others hard and ride easy.",
+      "Clip in and out a few times to check."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_easy",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::cleat-stuck-in-pedal",
+    "title": "Can't unclip from a pedal",
+    "summary": "Your shoe won't release from the pedal.",
+    "phrases": [
+      "stuck in my clipless pedals",
+      "cleat won't release",
+      "can't unclip",
+      "foot locked in the pedal",
+      "pedal won't let go of my shoe"
+    ],
+    "steps": [
+      "Lean on something safe or put the other foot down.",
+      "Twist your heel straight out firmly. Don't pull up.",
+      "If it still won't release, undo the shoe's straps or dial and slide your foot out.",
+      "Remove the shoe from the pedal by hand with a hard twist.",
+      "Back off the pedal's tension screw to make release easier.",
+      "Clean mud or grit out of the cleat and pedal."
+    ],
+    "tools": [
+      "multi-tool"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_easy",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::loose-pedal",
+    "title": "Loose pedal",
+    "summary": "A pedal is coming unscrewed from the crank.",
+    "phrases": [
+      "pedal is unscrewing",
+      "pedal fell off",
+      "pedal wobbles on the crank",
+      "pedal spindle is loose",
+      "pedal threads are stripped"
+    ],
+    "steps": [
+      "Stop well off the road. Do not ride this bike.",
+      "Check whether the pedal spindle wiggles in the crank arm.",
+      "The left pedal has a reverse thread. Tighten it by turning toward the back of the bike.",
+      "Tighten the right pedal by turning toward the front of the bike.",
+      "If the crank threads are stripped or the pedal body is broken, don't ride.",
+      "Tap Request SAG. Wait somewhere visible and safe for the driver."
+    ],
+    "tools": [
+      "multi-tool with pedal hex"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "do_not_ride",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::cracked-frame-or-fork",
+    "title": "Possible crack in frame or fork",
+    "summary": "A crack, dent or crunch in the frame or fork. It could fail without warning.",
+    "phrases": [
+      "crack in the frame",
+      "fork looks damaged",
+      "frame has a split",
+      "carbon frame cracked after the crash",
+      "hairline crack near the head tube"
+    ],
+    "steps": [
+      "Stop well off the road. Do not ride this bike.",
+      "Clean the spot and look closely. A crack is often a fine line that opens when you flex the bike.",
+      "Check for creaks, soft spots, or paint that has wrinkled near joints.",
+      "Treat any crack, dent or crunch on the fork or near the head tube as failed.",
+      "Do not ride it, even slowly.",
+      "Tap Request SAG. Wait somewhere visible and safe for the driver."
+    ],
+    "tools": [
+      "none"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "do_not_ride",
+    "contentVersion": 1
+  },
+  {
+    "_id": "guide::rattling-accessory",
+    "title": "Something is rattling",
+    "summary": "A loose bottle cage, light, bag or fender makes noise.",
+    "phrases": [
+      "bottle cage is loose",
+      "something is clanking on my bike",
+      "rattle on every bump",
+      "light mount is loose",
+      "fender is buzzing"
+    ],
+    "steps": [
+      "Ride slowly over a bump and listen for where it's coming from.",
+      "Check bottle cage bolts, light mounts, saddle bag straps and fenders.",
+      "Tighten loose bolts. Wrap tape around a loose bottle.",
+      "Zip tie anything that's broken, away from the wheels.",
+      "Check the quick releases. They should be firm."
+    ],
+    "tools": [
+      "multi-tool",
+      "zip ties or tape"
+    ],
+    "requiredParts": [],
+    "minutes": 5,
+    "rideability": "ride_on",
+    "contentVersion": 1
+  }
+]
