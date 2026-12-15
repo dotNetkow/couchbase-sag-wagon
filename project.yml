@@ -1,0 +1,86 @@
+# Generate the Xcode project with XcodeGen: `brew install xcodegen && xcodegen`
+name: SagWagon
+options:
+  bundleIdPrefix: com.netkosoft
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: ""   # set your team in Xcode to run on a physical iPhone
+    TARGETED_DEVICE_FAMILY: "1"
+packages:
+  CouchbaseLiteSwift:
+    url: https://github.com/couchbase/couchbase-lite-swift-ee.git
+    exactVersion: 4.1.3
+  CouchbaseLiteVectorSearch:
+    url: https://github.com/couchbase/couchbase-lite-vector-search-spm.git
+    exactVersion: 2.0.0
+  Embeddings:
+    url: https://github.com/jkrukowski/swift-embeddings.git
+    exactVersion: 0.1.1
+  SagCore:
+    path: Packages/SagCore
+targets:
+  SagWagon:
+    type: application
+    platform: iOS
+    sources:
+      - path: SagWagon
+        excludes:
+          - "Resources/MiniLM"
+          - "Resources/AppConfig.plist"
+          - "Resources/AppConfig.example.plist"
+      - path: SagWagon/Resources/MiniLM
+        type: folder
+        buildPhase: resources
+        optional: true
+      - path: SagWagon/Resources/AppConfig.plist
+        buildPhase: resources
+        optional: true
+      - path: SagWagon/Resources/AppConfig.example.plist
+        buildPhase: resources
+    dependencies:
+      - package: CouchbaseLiteSwift
+      - package: CouchbaseLiteVectorSearch
+      - package: Embeddings
+        product: Embeddings
+      - package: SagCore
+    info:
+      path: SagWagon/Info.plist
+      properties:
+        CFBundleDisplayName: SAG Wagon
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSLocationWhenInUseUsageDescription: "SAG Wagon sends your location to the ride's support team only when you request help, so a driver can find you."
+        NSLocationAlwaysAndWhenInUseUsageDescription: "While a SAG request is open, SAG Wagon keeps your location up to date for the driver, even with the screen locked. It stops when the request closes."
+        UIBackgroundModes: [location]
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.netkosoft.sagwagon
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+  SagWagonTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SagWagonTests
+      - path: tools/search_eval/queries.json
+        buildPhase: resources
+    dependencies:
+      - target: SagWagon
+      - package: SagCore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  SagWagon:
+    build:
+      targets:
+        SagWagon: all
+        SagWagonTests: [test]
+    test:
+      targets:
+        - SagWagonTests

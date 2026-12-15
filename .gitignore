@@ -1,0 +1,18 @@
+# Xcode
+*.xcodeproj/
+xcuserdata/
+DerivedData/
+build/
+.build/
+.swiftpm/
+*.xcresult
+
+# Generated / downloaded
+SagWagon/Resources/MiniLM/
+tools/search_eval/.venv/
+__pycache__/
+
+# Local secrets and endpoint config (see SagWagon/Resources/AppConfig.example.plist)
+SagWagon/Resources/AppConfig.plist
+.env
+appservices/.env
