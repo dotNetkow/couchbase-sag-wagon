@@ -30,7 +30,13 @@ final class OnDeviceSearchTests: XCTestCase {
     }
 
     func cosine(_ a: [Float], _ b: [Float]) -> Float {
-        zip(a, b).map(*).reduce(0, +) / (sqrt(a.map { $0 * $0 }.reduce(0, +)) * sqrt(b.map { $0 * $0 }.reduce(0, +)))
+        var dot: Float = 0, na: Float = 0, nb: Float = 0
+        for i in 0..<min(a.count, b.count) {
+            dot += a[i] * b[i]
+            na += a[i] * a[i]
+            nb += b[i] * b[i]
+        }
+        return dot / (na.squareRoot() * nb.squareRoot())
     }
 
     // M0: MiniLM produces 384 numbers, from bundled files only.
