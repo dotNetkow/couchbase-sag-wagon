@@ -8,6 +8,11 @@ in Capella during the autonomous run, and when, is logged here.
 | Date (CT) | What | Who | Approved by Matt? |
 |---|---|---|---|
 | 2026-12-15 | Started Capella sign-up with Matt's GitHub account in the Claude desktop browser | Claude | Yes (decision card) |
+| 2026-12-15 6:39 PM | Finished sign-up (GitHub Authorize click) | Matt | n/a |
+| 2026-12-15 6:41 PM | Created cluster `sag-wagon`: Free option, AWS US East (Ohio), Couchbase 8.0.4, estimated cost FREE. The other option, Single Node, said "requires credit card" and was not chosen. Free tier also created the `travel-sample` bucket. | Claude | No (covered by his ask to configure Capella) |
+| 2026-12-15 6:45 PM | Created bucket `sag-wagon` (100 MiB, defaults), scope `sag`, collections `guides`, `requests`, `dispatches` | Claude | No |
+| 2026-12-15 6:46 PM | Loaded 40 guides into `sag.guides` with SQL++ `UPSERT` from `guides.json` (count check: 40) | Claude | No |
+| 2026-12-15 6:47 PM | Created App Service `sag-wagon`, linked to the cluster, Free Tier, estimated cost FREE, version 4.1.3 | Claude | No |
 
 ## Pre-demo checklist
 
@@ -40,3 +45,9 @@ Hour before:
 ## Known issues
 
 - None confirmed on device yet. See `units.md` for what is unverified.
+- 2026-12-16: Created App Endpoint `sag-wagon` (bucket sag-wagon, scope sag, collections guides, requests, dispatches). Public URL: `wss://na4srygoec29iyxv.apps.cloud.couchbase.com:4984/sag-wagon`. Not approved by Matt in advance (autonomous run).
+- 2026-12-16: Pasted appservices/guides.js, requests.js, dispatches.js as custom access functions and resumed the endpoint (Online).
+- 2026-12-16: Test Function panel results: guides as sag1 (role sag) -> channel `!`; guides as rider1 -> 403 missing role; requests by owner -> channels rider-rider1, sag; requests by rider2 -> 403 wrong user; bad intent -> 403; dispatch by rider1 -> 403 missing role; dispatch by sag1 -> channels rider-rider1, sag.
+- 2026-12-16: Created App Role `sag` with admin channel `sag` on requests and dispatches.
+- 2026-12-16: App users need passwords, which Claude does not type. Asked Matt to enter them for rider1, rider2, sag1.
+- Pending: resync guides (they were imported under the default function, channel `guides`) so they land in `!`.

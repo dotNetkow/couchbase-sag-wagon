@@ -85,7 +85,7 @@ autonomous run Matt asked for on 2026-12-15 (see `inception.md`) and Matt has no
 - Section 8: the docs show `requireRole("role:editor")`. In Sync Gateway, `requireRole` takes the
   bare role name; the `role:` prefix is used when granting channel access to a role
   (`access("role:x", ...)`). The functions use `requireRole("sag")`.
-- **VERIFY in the Capella Test Function panel:** pending (Capella account not set up yet).
+- **Verified 2026-12-16 in the Capella Test Function panel:** a mock user with role `sag` passed on guides and dispatches; a user without it got `403 sg missing role`.
 - Approved by: **Not approved**.
 
 ## D-011 `channel()` with an array
@@ -93,6 +93,7 @@ autonomous run Matt asked for on 2026-12-15 (see `inception.md`) and Matt has no
 - The section 8 starting function calls `channel("rider-" + doc.riderId, "sag")` with two
   arguments. The documented signature takes one argument, a string or an array. Changed to
   `channel(["rider-" + doc.riderId, "sag"])`.
+- **Verified 2026-12-16 in the Capella Test Function panel:** a requests write by rider1 was assigned channels `rider-rider1` and `sag`; the same doc written by rider2 got `403 sg wrong user`.
 - Approved by: **Not approved**.
 
 ## D-012 Demo location defaults to on
