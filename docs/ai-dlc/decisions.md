@@ -18,8 +18,12 @@ autonomous run Matt asked for on 2026-12-15 (see `inception.md`) and Matt has no
 - Source reading: the `from: URL` overload builds the tokenizer with
   `AutoTokenizer.from(modelFolder:)` and reads `config.json` and `model.safetensors` from disk; it
   does not call the Hub. The Hub download path is only in the `from: hubRepoId` overload.
-- **VERIFY (no network on a fresh install):** Simulator result in CI below. Physical iPhone in airplane
-  mode: **pending, Matt**.
+- **VERIFY (no network on a fresh install):** iOS Simulator in CI, fresh simulator, model loaded
+  from the app bundle in 0.7 to 1.0 s and returned 384 numbers. The CI runner has network, so this
+  shows no download is attempted by the code path, not that airplane mode works. Physical iPhone in
+  airplane mode: **pending, Matt**.
+- Embedding all 256 phrases: 40.9 s one at a time, 1.5 s in batches of 32 (attention-masked mean
+  pooling). The app uses batches.
 - Approved by: **Not approved** (follows section 3's stated first choice).
 
 ## D-003 Model files are fetched at build time, not committed
@@ -42,11 +46,16 @@ autonomous run Matt asked for on 2026-12-15 (see `inception.md`) and Matt has no
 
 ## D-006 Vector index settings
 
-- 384 dims, cosine, `encoding = .none`, 4 centroids, `numProbes = 4`; query
+- 384 dims, cosine, `encoding = .none` (the Swift API is an enum case, not `.none()`), 4 centroids, `numProbes = 4`; query
   `APPROX_VECTOR_DISTANCE(embedding, $vector, "COSINE", 4)`, `LIMIT 15`, group by guide, top 3.
 - Approved by: section 7 (Matt).
-- **VERIFY index used and trained:** query plan printed by
-  `testVectorIndexReturnsRightNearestItem` (`M0|query plan`). Result below.
+- **VERIFY index used:** confirmed in the Simulator. `query.explain()` shows
+  `SCAN kv_.sag.guide_phrases:vector:phrase_vectors VIRTUAL TABLE` with
+  `vectorsearch_probes(vector, 4)` and `LIMIT 15`. Nearest item for "chain keeps falling off" is
+  `chain-drop-inner`. Vector query 1.9 to 3.0 ms.
+- **VERIFY trained:** no public API reports training state, and the plan doesn't say. With 256
+  vectors and 4 centroids the collection passes the 25-per-centroid minimum; untrained indexes fall
+  back to a scan, which would give the same results at this size. Logged in `dx-notes.md`.
 
 ## D-007 Status precedence when a rider edit is not pushed yet
 
@@ -64,9 +73,11 @@ autonomous run Matt asked for on 2026-12-15 (see `inception.md`) and Matt has no
 
 ## D-009 Keyword baseline query
 
-- The rider's non-stop words joined with `OR` and passed to `MATCH(phrase_fts, ...)`, ranked by
-  `RANK()`. An AND query would almost never match natural sentences and would make the baseline
-  look worse than a fair keyword search.
+- First version: the rider's non-stop words joined with `OR` in one `MATCH`. Couchbase Lite
+  rejected it in the Simulator: `malformed MATCH expression: [chain OR falling OR shift OR down]`.
+- Now: one `MATCH` per word, merged so phrases matching more words rank first, then by `RANK()`.
+  An AND query would almost never match natural sentences and would make the baseline look worse
+  than a fair keyword search.
 - Approved by: **Not approved**.
 
 ## D-010 Role name format in `requireRole`

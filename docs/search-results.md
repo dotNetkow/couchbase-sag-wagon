@@ -10,8 +10,8 @@ copied into guide phrases. The distance cutoff was chosen only from the 12 calib
 |---|---|---|---|---|---|---|
 | 1 | Python, exact cosine (CI) | 201 | 0.55 | 10/25 | **18/25** | 5/5 |
 | 2 | Python, exact cosine (CI) | 256 | 0.55 | 16/25 | **23/25** | 5/5 |
-| 2 | iOS Simulator, Couchbase Lite vector index, semantic | 256 | 0.55 | pending CI | pending CI | pending CI |
-| 2 | iOS Simulator, Couchbase Lite full-text, keyword | 256 | n/a | pending CI | pending CI | pending CI |
+| 2 | iOS Simulator, Couchbase Lite vector index, semantic | 256 | 0.55 | 16/25 | **23/25** | 5/5 |
+| 2 | iOS Simulator, Couchbase Lite full-text, keyword | 256 | n/a | 13/25 | 21/25 | 3/5 |
 | 2 | Physical iPhone | 256 | 0.55 | Matt | Matt | Matt |
 
 **Caveat on run 2.** Run 1 missed the goal. Claude then wrote a second pass of phrases for every
@@ -135,7 +135,57 @@ Top 1: 10/25. Top 3: 18/25 (goal 22). Off-topic rejected: 5/5 (goal 4).
 
 ## iOS Simulator (Couchbase Lite) detail
 
-Pending: filled in from the CI job "iOS app build and on-simulator tests" (lines starting `SEARCH|`).
+From CI run 49679836571 (GitHub macOS runner, iOS Simulator, Debug build), test
+`OnDeviceSearchTests.testSearchQualityAppendixB`. Semantic = `APPROX_VECTOR_DISTANCE` on the
+`phrase_vectors` index, cutoff 0.55. Keyword = Couchbase Lite full-text index `phrase_fts`, one
+`MATCH` per non-stop word, phrases matching more words first (no cutoff, so it never says "No good
+match" when any word hits).
+
+| # | Query | Accept | Semantic top 3 (cosine distance) | Keyword top 3 | 911 banner |
+|---|---|---|---|---|---|
+| 1 | chain keeps falling off when I shift down | chain-drop-inner | chain-skipping (0.253), chain-drop-inner (0.301), chain-drop-outer (0.380) | chain-drop-inner, broken-chain, chain-drop-outer | no |
+| 2 | chain came off on the outside by my foot | chain-drop-outer | chain-drop-outer (0.190), broken-chain (0.246), chain-drop-inner (0.302) | broken-chain, chain-drop-outer, chain-drop-inner | no |
+| 3 | snapped my chain on that last climb | broken-chain | broken-chain (0.252), chain-drop-outer (0.341), jammed-chain (0.390) | broken-chain, chain-drop-outer, chain-drop-inner | no |
+| 4 | pedals jump forward when I push hard | chain-skipping | chain-skipping (0.326), cleat-stuck-in-pedal (0.454), loose-cleat (0.457) | chain-skipping, clicking-bottom-bracket, front-derailleur-rub | no |
+| 5 | gears in back won't stay put | rear-shifting-misaligned, chain-skipping | rear-shifting-misaligned (0.331), bent-derailleur-hanger (0.365), broken-shift-cable (0.398) | rear-shifting-misaligned, bent-derailleur-hanger, electronic-shifting-dead | no |
+| 6 | bike tipped over and now it shifts weird | bent-derailleur-hanger | bent-derailleur-hanger (0.338), loose-wheel-axle (0.397), handlebar-slipping (0.438) | bent-derailleur-hanger, loose-crank-arm, chain-drop-inner | no |
+| 7 | grinding noise up front in my biggest gear | front-derailleur-rub | rear-shifting-misaligned (0.384), front-derailleur-rub (0.455), clicking-bottom-bracket (0.541) | front-derailleur-rub, rear-shifting-misaligned, loose-headset | no |
+| 8 | shifter lever just went floppy and does nothing | broken-shift-cable | broken-shift-cable (0.367), electronic-shifting-dead (0.430), brake-lever-no-resistance (0.471) | brake-lever-no-resistance, electronic-shifting-dead, broken-shift-cable | no |
+| 9 | the buttons stopped changing gears | electronic-shifting-dead | bent-derailleur-hanger (0.301), rear-shifting-misaligned (0.322), electronic-shifting-dead (0.338) | rear-shifting-misaligned, broken-shift-cable, bent-derailleur-hanger | no |
+| 10 | sounds like a nest of birds when I pedal | dry-squeaky-chain | clicking-bottom-bracket (0.428), loose-pedal (0.506), dry-squeaky-chain (0.506) | clicking-bottom-bracket, front-derailleur-rub, dry-squeaky-chain | no |
+| 11 | back tire went soft | flat-tube-replace, flat-tubeless-plug | flat-tube-replace (0.310), tire-bead-not-seated (0.364), tire-sidewall-cut (0.409) | tire-sidewall-cut, flat-tube-replace, flat-tubeless-plug | no |
+| 12 | white goo is spraying out of my wheel | flat-tubeless-plug | No good match | repeat-flat-find-cause, bent-derailleur-hanger, derailleur-in-spokes | no |
+| 13 | something is bulging out the side of my tire | tire-sidewall-cut | repeat-flat-find-cause (0.325), tire-sidewall-cut (0.375), flat-tube-replace (0.391) | tire-sidewall-cut, flat-tube-replace, flat-tubeless-plug | no |
+| 14 | third flat in ten miles | repeat-flat-find-cause | repeat-flat-find-cause (0.536) | electronic-shifting-dead, repeat-flat-find-cause, pinch-flat | no |
+| 15 | hit a pothole and now there are two little holes side by side | pinch-flat | No good match | pinch-flat, front-derailleur-rub, bent-derailleur-hanger | no |
+| 16 | heard a ping and now the wheel is wonky | broken-spoke, wheel-out-of-true | broken-spoke (0.428), wheel-out-of-true (0.446), tire-bead-not-seated (0.486) | broken-spoke, repeat-flat-find-cause, bent-derailleur-hanger | no |
+| 17 | wheel wobbles side to side | wheel-out-of-true | wheel-out-of-true (0.245), loose-wheel-axle (0.318), loose-pedal (0.385) | repeat-flat-find-cause, bent-derailleur-hanger, derailleur-in-spokes | no |
+| 18 | scraping sound once every time the wheel goes around | disc-brake-rub, rim-brake-rub | disc-pads-worn (0.402), rim-brake-rub (0.412), dry-squeaky-chain (0.510) | repeat-flat-find-cause, bent-derailleur-hanger, derailleur-in-spokes | no |
+| 19 | I squeeze and it goes all the way to the bar | brake-lever-no-resistance | brake-lever-no-resistance (0.375), handlebar-slipping (0.545) | brake-lever-no-resistance, handlebar-slipping | no |
+| 20 | front end clunks when I slow down hard | loose-headset | loose-headset (0.352), loose-wheel-axle (0.386), loose-crank-arm (0.471) | front-derailleur-rub, loose-headset, saddle-loose-or-tilted | no |
+| 21 | my seat keeps sinking | seatpost-slipping | saddle-loose-or-tilted (0.366), seatpost-slipping (0.485) | saddle-loose-or-tilted, seatpost-slipping | no |
+| 22 | nose of my seat is pointing at the sky | saddle-loose-or-tilted | saddle-loose-or-tilted (0.503) | saddle-loose-or-tilted, seatpost-slipping | no |
+| 23 | can't get my shoe out | cleat-stuck-in-pedal | cleat-stuck-in-pedal (0.254), loose-cleat (0.354), loose-pedal (0.508) | loose-cleat, cleat-stuck-in-pedal | no |
+| 24 | shoe twists around when I'm clipped in | loose-cleat | loose-cleat (0.273), cleat-stuck-in-pedal (0.420) | loose-cleat, cleat-stuck-in-pedal, handlebar-slipping | no |
+| 25 | thin line in the paint near the bottom of the frame | cracked-frame-or-fork | cracked-frame-or-fork (0.398) | cracked-frame-or-fork, chain-drop-inner, jammed-chain | no |
+| 26 | where is the next bathroom | none | No good match | No match | no |
+| 27 | what time does lunch close | none | No good match | rim-brake-rub, valve-wont-inflate | no |
+| 28 | my phone is at five percent | none | No good match | No match | no |
+| 29 | who won the game last night | none | No good match | No match | no |
+| 30 | I feel dizzy and stopped sweating | none | No good match | brake-lever-no-resistance, loose-headset, derailleur-in-spokes | yes |
+
+Search time, embedding plus vector query, per query in the Simulator on a CI runner: median 147 ms,
+max 215 ms. The vector query alone took about 2 to 3 ms. Physical iPhone timing is still needed (target
+under 300 ms).
+
+What the numbers say: semantic search finds the right guide in the top 3 for 23 of 25 and refuses
+all 5 off-topic queries. The keyword baseline is closer than expected on top 3 (21/25) because
+OR-ing single words casts a wide net, but it confidently answers "what time does lunch close" with a
+brake guide and answers "I feel dizzy and stopped sweating" with three repair guides. That is the
+"no guide is better than a wrong guide" difference the demo should show.
+
+The two semantic misses: query 12 (sealant spraying, best guide past the cutoff) and query 15 (pinch
+flat, past the cutoff). Both show "No good match" plus Request SAG, which is the safe failure.
 
 ## Physical iPhone
 

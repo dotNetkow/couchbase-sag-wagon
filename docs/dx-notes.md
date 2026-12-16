@@ -25,3 +25,12 @@ Short log of anything in the Couchbase docs or SDK that was confusing, wrong, or
    `/docid` to the public endpoint for a one-collection example; it doesn't show the keyspace form
    for an endpoint with several linked collections. Verification pending against the live endpoint.
    <https://docs.couchbase.com/app-services/get-started/configuring-app-services.html>
+8. **Full-text `OR` query rejected.** `MATCH(phrase_fts, "chain OR falling OR shift OR down")` failed
+   with `malformed MATCH expression` (SQLite error 1) in CBL 4.1.3. The FTS docs don't say which
+   query syntax (FTS4 standard vs. enhanced) is enabled, or that a stop word like "down" next to an
+   operator breaks the query. Worked around with one MATCH per word.
+9. **`VectorEncoding.none` is an enum case.** Easy to guess `.none()` from other languages' docs;
+   the compiler error is clear, but the docs page has no Swift example of setting no encoding.
+10. **Index trained state is invisible.** `explain()` shows the vector virtual table is used but not
+    whether centroids are trained. An `isTrained` property or a log line would make section 7's
+    "confirm the index is trained" checkable.
