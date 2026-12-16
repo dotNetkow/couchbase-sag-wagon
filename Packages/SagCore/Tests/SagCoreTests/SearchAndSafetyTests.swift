@@ -16,10 +16,17 @@ final class SearchRankingTests: XCTestCase {
         XCTAssertTrue(rankGuides(hits, config: SearchConfig(cutoff: 0.6)).isEmpty)
     }
 
-    func testKeywordQuery() {
-        XCTAssertEqual(keywordQuery(for: "chain keeps falling off when I shift down"),
-                       "chain OR falling OR shift OR down")
-        XCTAssertNil(keywordQuery(for: "I am in it"))
+    func testKeywordTerms() {
+        XCTAssertEqual(keywordTerms(for: "chain keeps falling off when I shift down"),
+                       ["chain", "falling", "shift", "down"])
+        XCTAssertTrue(keywordTerms(for: "I am in it").isEmpty)
+    }
+
+    func testMergeKeywordHitsPrefersMoreWords() {
+        let chain = [PhraseHit(guideId: "a", distance: 1, text: "chain drops"),
+                     PhraseHit(guideId: "b", distance: 2, text: "chain falls when shifting")]
+        let shift = [PhraseHit(guideId: "b", distance: 1, text: "chain falls when shifting")]
+        XCTAssertEqual(mergeKeywordHits([chain, shift]).map(\.guideId), ["b", "a"])
     }
 }
 

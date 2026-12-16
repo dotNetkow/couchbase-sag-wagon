@@ -26,13 +26,20 @@ final class MiniLMEmbedder: Embedder, @unchecked Sendable {
     func embed(_ texts: [String]) async throws -> [[Float]] {
         var out: [[Float]] = []
         out.reserveCapacity(texts.count)
-        // One at a time: phrases are short, and single encodes avoid padding
-        // effects so the phone and the eval script produce the same vectors.
-        for text in texts {
-            let tensor = try bundle.encode(text, options: options)
+        // Batches of 32 with an attention mask, so padding does not change
+        // the mean-pooled vector. Much faster than one call per phrase.
+        var start = 0
+        while start < texts.count {
+            let batch = Array(texts[start..<min(start + 32, texts.count)])
+            let tensor = try bundle.batchEncode(batch, options: options)
             let scalars = await tensor.cast(to: Float.self).shapedArray(of: Float.self).scalars
-            guard scalars.count == dimensions else { throw EmbedderError.wrongDimensions(scalars.count) }
-            out.append(scalars)
+            guard scalars.count == batch.count * dimensions else {
+                throw EmbedderError.wrongDimensions(scalars.count / max(batch.count, 1))
+            }
+            for i in 0..<batch.count {
+                out.append(Array(scalars[(i * dimensions)..<((i + 1) * dimensions)]))
+            }
+            start += batch.count
         }
         return out
     }

@@ -183,19 +183,25 @@ actor DataStore {
         return try query.explain()
     }
 
-    /// S9 keyword baseline: full-text search over the same phrases.
-    func keywordPhrases(_ text: String, limit: Int) throws -> [PhraseHit] {
-        guard let match = keywordQuery(for: text) else { return [] }
-        let query = try database.createQuery(
-            "SELECT guideId, text, RANK(\(Self.ftsIndexName)) AS rank FROM sag.guide_phrases " +
-            "WHERE MATCH(\(Self.ftsIndexName), $match) ORDER BY RANK(\(Self.ftsIndexName)) LIMIT \(limit)")
-        let params = Parameters()
-        params.setString(match, forName: "match")
-        query.parameters = params
-        return try query.execute().allResults().compactMap { row in
-            guard let guideId = row.string(forKey: "guideId") else { return nil }
-            return PhraseHit(guideId: guideId, distance: row.double(forKey: "rank"), text: row.string(forKey: "text") ?? "")
+    /// S9 keyword baseline: full-text search over the same phrases, one
+    /// MATCH per word, merged by `mergeKeywordHits`.
+    func keywordGuides(_ text: String, limit: Int) throws -> [RankedGuide] {
+        var perTerm: [[PhraseHit]] = []
+        for term in keywordTerms(for: text) {
+            let query = try database.createQuery(
+                "SELECT guideId, text, RANK(\(Self.ftsIndexName)) AS rank FROM sag.guide_phrases " +
+                "WHERE MATCH(\(Self.ftsIndexName), $match) ORDER BY RANK(\(Self.ftsIndexName)) LIMIT \(limit)")
+            let params = Parameters()
+            params.setString(term, forName: "match")
+            query.parameters = params
+            // A word the FTS tokenizer drops (a stop word) can make MATCH fail; skip it.
+            guard let rows = try? query.execute().allResults() else { continue }
+            perTerm.append(rows.compactMap { row in
+                guard let guideId = row.string(forKey: "guideId") else { return nil }
+                return PhraseHit(guideId: guideId, distance: row.double(forKey: "rank"), text: row.string(forKey: "text") ?? "")
+            })
         }
+        return mergeKeywordHits(perTerm)
     }
 
     // MARK: Requests (rider side)

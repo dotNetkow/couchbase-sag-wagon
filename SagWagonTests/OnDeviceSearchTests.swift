@@ -95,9 +95,7 @@ final class OnDeviceSearchTests: XCTestCase {
             let hits = try await store.nearestPhrases(to: v, limit: config.phraseLimit, carriedParts: nil)
             let ranked = rankGuides(hits, config: config)
             times.append(Date().timeIntervalSince(start) * 1000)
-            let kwHits = try await store.keywordPhrases(item.q, limit: 15)
-            var seen = Set<String>(), kw: [String] = []
-            for h in kwHits where seen.insert(h.guideId).inserted && kw.count < 3 { kw.append(h.guideId) }
+            let kw = try await store.keywordGuides(item.q, limit: 15).map(\.guideId)
             let accept = Set(item.accept.map { "guide::" + $0 })
             let sem = ranked.map(\.guideId)
             let semShown = ranked.map { "\($0.guideId.dropFirst(7)) (\(String(format: "%.3f", $0.distance)))" }

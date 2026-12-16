@@ -58,17 +58,40 @@ public func rankGuides(_ hits: [PhraseHit], config: SearchConfig) -> [RankedGuid
         .map { $0 }
 }
 
-/// Builds a full-text query for the keyword baseline (S9): the non-stop words
-/// of the rider's text joined with OR, so any shared word counts. Returns nil
-/// if nothing searchable is left.
-public func keywordQuery(for text: String) -> String? {
+/// Words for the keyword baseline (S9): the rider's non-stop words, unique,
+/// in order. The app runs one full-text MATCH per word and merges the hits
+/// (Couchbase Lite's FTS rejects some OR queries; see docs/dx-notes.md).
+public func keywordTerms(for text: String) -> [String] {
     let words = text.lowercased()
         .components(separatedBy: CharacterSet.alphanumerics.inverted)
         .filter { $0.count > 1 && !stopWords.contains($0) }
     var seen = Set<String>()
-    let unique = words.filter { seen.insert($0).inserted }
-    guard !unique.isEmpty else { return nil }
-    return unique.joined(separator: " OR ")
+    return words.filter { seen.insert($0).inserted }
+}
+
+/// Merges per-word full-text hits: phrases matching more distinct words rank
+/// first, then by the best FTS rank. Returns at most `maxGuides` guides.
+public func mergeKeywordHits(_ perTerm: [[PhraseHit]], maxGuides: Int = 3) -> [RankedGuide] {
+    var score: [String: (words: Int, rank: Double, phrase: String, guideId: String)] = [:]
+    for hits in perTerm {
+        var seenInTerm = Set<String>()
+        for h in hits where seenInTerm.insert(h.text).inserted {
+            var entry = score[h.text] ?? (0, .infinity, h.text, h.guideId)
+            entry.words += 1
+            entry.rank = min(entry.rank, h.distance)
+            score[h.text] = entry
+        }
+    }
+    let ordered = score.values.sorted {
+        $0.words != $1.words ? $0.words > $1.words : ($0.rank != $1.rank ? $0.rank < $1.rank : $0.phrase < $1.phrase)
+    }
+    var out: [RankedGuide] = []
+    var seen = Set<String>()
+    for e in ordered where seen.insert(e.guideId).inserted {
+        out.append(RankedGuide(guideId: e.guideId, distance: Double(e.words), matchedPhrase: e.phrase))
+        if out.count == maxGuides { break }
+    }
+    return out
 }
 
 let stopWords: Set<String> = [

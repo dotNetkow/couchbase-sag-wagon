@@ -145,24 +145,12 @@ final class AppModel: ObservableObject {
             let ms = Date().timeIntervalSince(start) * 1000
             log.info("Search took \(ms, format: .fixed(precision: 1)) ms")
             lastSearch = SearchOutcome(query: trimmed, results: ranked, showInjuryBanner: injury, milliseconds: ms)
-            let keyword = try await store.keywordPhrases(trimmed, limit: searchConfig.phraseLimit)
-            keywordResults = rankKeyword(keyword)
+            keywordResults = try await store.keywordGuides(trimmed, limit: searchConfig.phraseLimit)
         } catch {
             lastSearch = SearchOutcome(query: trimmed, results: [], showInjuryBanner: injury, milliseconds: 0)
             userMessage = "Search failed. You can still request SAG."
             log.error("Search failed: \(error.localizedDescription, privacy: .public)")
         }
-    }
-
-    /// Keyword hits are ranked by FTS rank, not distance: keep first-seen order.
-    private func rankKeyword(_ hits: [PhraseHit]) -> [RankedGuide] {
-        var seen = Set<String>()
-        var out: [RankedGuide] = []
-        for h in hits where seen.insert(h.guideId).inserted {
-            out.append(RankedGuide(guideId: h.guideId, distance: h.distance, matchedPhrase: h.text))
-            if out.count == 3 { break }
-        }
-        return out
     }
 
     // MARK: Rider requests (R1 to R8)
