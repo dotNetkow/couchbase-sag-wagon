@@ -72,7 +72,7 @@ final class AppModel: ObservableObject {
         username = defaults.string(forKey: "username") ?? "rider1"
         riderName = defaults.string(forKey: "riderName") ?? "Alex"
         bib = defaults.string(forKey: "bib") ?? "214"
-        route = Bundle.main.url(forResource: "cheddar-crossing-100", withExtension: "gpx")
+        route = Bundle.main.url(forResource: "RAW_135_Paved_Sunday_2024", withExtension: "gpx")
             .flatMap { try? Data(contentsOf: $0) }.flatMap(GPXParser.parse)
         location = LocationService(route: route)
         location.onFixWhileTracking = { [weak self] fix in Task { await self?.updateLocation(fix) } }
@@ -85,6 +85,18 @@ final class AppModel: ObservableObject {
     func positionText(for fix: GeoFix?) -> String? {
         guard let fix, let route else { return nil }
         return route.describe(RoutePoint(lat: fix.lat, lon: fix.lon)).text
+    }
+
+    /// D5: opens Apple Maps with a pin on the rider.
+    func mapsURL(for request: SagRequest) -> URL? {
+        guard let p = route?.riderPoint(for: request)
+                ?? request.location.map({ RoutePoint(lat: $0.lat, lon: $0.lon) }) else { return nil }
+        var label = "\(request.riderName) · Bib \(request.bib)"
+        if let mile = request.mile { label += String(format: " · Mile %.1f", mile) }
+        var parts = URLComponents(string: "https://maps.apple.com/")
+        parts?.queryItems = [URLQueryItem(name: "ll", value: String(format: "%.6f,%.6f", p.lat, p.lon)),
+                             URLQueryItem(name: "q", value: label)]
+        return parts?.url
     }
 
     // MARK: Startup (A2: no login, no network needed)
@@ -174,7 +186,6 @@ final class AppModel: ObservableObject {
         do {
             try await store.saveRequest(request)
             if fix == nil { userMessage = "Saved without a location. Still trying to get one." }
-            location.startTracking()
             await reloadRequests()
         } catch {
             userMessage = "Could not save the request. Try again."
@@ -255,7 +266,13 @@ final class AppModel: ObservableObject {
                 if let chosen {
                     myStatus = riderStatus(intent: chosen.intent, isPushed: try await isPushed(chosen),
                                            dispatch: chosenDispatch)
-                    if !isRequestOpen(intent: chosen.intent, dispatch: chosenDispatch) { location.stopTracking() }
+                    // Here rather than in requestSag, so tracking also resumes
+                    // when the app restarts with a request still open.
+                    if isRequestOpen(intent: chosen.intent, dispatch: chosenDispatch) {
+                        location.startTracking()
+                    } else {
+                        location.stopTracking()
+                    }
                 } else {
                     myStatus = nil
                 }
@@ -291,16 +308,33 @@ final class AppModel: ObservableObject {
 
     func signOut() {
         Keychain.deletePassword(for: username)
-        sync?.stop()
-        syncState = config.endpointURL == nil ? .notConfigured : .stopped
+        stopSync()
+        syncState = config.endpointURL == nil ? .notConfigured : .signedOut
+    }
+
+    /// Dropping `sync` makes its late state callbacks no-ops.
+    private func stopSync() {
+        let old = sync
+        sync = nil
+        old?.stop()
     }
 
     func startSyncIfConfigured() {
         guard let store else { return }
         guard let endpoint = config.endpointURL else { syncState = .notConfigured; return }
-        guard let password = Keychain.password(for: username) else { syncState = .stopped; return }
+        guard let password = Keychain.password(for: username) else {
+            // The user name may have changed: don't keep syncing as the old user.
+            stopSync()
+            syncState = .signedOut
+            return
+        }
         let sync = self.sync ?? SyncService(store: store)
-        sync.onStateChange = { [weak self] state in Task { @MainActor in self?.syncState = state } }
+        sync.onStateChange = { [weak self, weak sync] state in
+            Task { @MainActor in
+                guard let self, let sync, self.sync === sync else { return }
+                self.syncState = state
+            }
+        }
         sync.onDocumentsReplicated = { [weak self] in
             Task { @MainActor in
                 try? await self?.reloadGuides()
@@ -333,6 +367,8 @@ final class AppModel: ObservableObject {
                                      detail: top.map { "Top result: \(guides[$0]?.title ?? $0)" } ?? "No result"))
         lastSearch = nil
         keywordResults = []
+        checks.append(ReadinessCheck(title: "Route on this phone", ok: route != nil,
+                                     detail: route.map { String(format: "%.1f miles", $0.totalMiles) } ?? "Route file missing"))
         checks.append(ReadinessCheck(title: "Location allowed", ok: location.isAllowed || location.isDemo,
                                      detail: location.isDemo ? "Demo location is on" : (location.isAllowed ? "Allowed" : "Not allowed yet")))
         let syncDetail = lastSync.map { "Last sync \($0.formatted(date: .omitted, time: .shortened))" } ?? syncState.label

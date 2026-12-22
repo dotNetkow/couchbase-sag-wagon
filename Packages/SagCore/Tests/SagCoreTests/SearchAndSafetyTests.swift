@@ -65,16 +65,45 @@ final class RouteTests: XCTestCase {
         XCTAssertTrue(route.describe(p).text.hasPrefix("Off route"))
     }
 
-    func testBundledGPXParses() throws {
+    private func bundledRoute(_ name: String) throws -> Route {
         let url = URL(fileURLWithPath: #filePath)
             .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("SagWagon/Resources/cheddar-crossing-100.gpx")
-        let route = try XCTUnwrap(GPXParser.parse(try Data(contentsOf: url)))
-        XCTAssertEqual(route.totalMiles, 100, accuracy: 1.5)
-        XCTAssertEqual(route.stops.count, 5)
-        let pos = route.describe(route.point(atMile: 62.4))
-        XCTAssertEqual(pos.text, "Mile 62.4, between stops 3 and 4")
+            .appendingPathComponent("SagWagon/Resources/\(name).gpx")
+        return try XCTUnwrap(GPXParser.parse(try Data(contentsOf: url)))
+    }
+
+    private func request(mile: Double?, location: GeoFix?) -> SagRequest {
+        SagRequest(id: "request::1", riderId: "rider1", riderName: "Alex", bib: "214", intent: .needsHelp,
+                   note: "", guideId: nil, location: location, mile: mile, createdAt: Date(), updatedAt: Date())
+    }
+
+    func testDispatchFindsRiderFromMileAlone() throws {
+        let route = try bundledRoute("RAW_135_Paved_Sunday_2024")
+        XCTAssertEqual(route.totalMiles, 136.5, accuracy: 0.5)
+        let p = try XCTUnwrap(route.riderPoint(for: request(mile: 62.4, location: nil)))
+        XCTAssertEqual(p.lat, 43.18222, accuracy: 0.0001)
+        XCTAssertEqual(p.lon, -89.08629, accuracy: 0.0001)
+        XCTAssertEqual(route.describe(p).mile, 62.4)
+    }
+
+    func testRiderPointFallsBackToFixWithoutUsableMile() {
+        let fix = GeoFix(lat: 43.2, lon: -89.38, accuracyM: 5, capturedAt: Date())
+        let raw = RoutePoint(lat: 43.2, lon: -89.38)
+        XCTAssertEqual(route.riderPoint(for: request(mile: nil, location: fix)), raw)
+        XCTAssertEqual(route.riderPoint(for: request(mile: 500, location: fix)), raw)
+        XCTAssertNil(route.riderPoint(for: request(mile: nil, location: nil)))
+    }
+
+    func testStopsAreReadFromGPXWaypoints() throws {
+        let gpx = """
+        <gpx><wpt lat="43.1" lon="-89.4"><name>Stop 1: Curd Corner</name></wpt>
+        <wpt lat="43.3" lon="-89.4"><name>Stop 2: Two Silos</name></wpt>
+        <trk><name>T</name><trkseg><trkpt lat="43.0" lon="-89.4"/><trkpt lat="43.5" lon="-89.4"/></trkseg></trk></gpx>
+        """
+        let route = try XCTUnwrap(GPXParser.parse(Data(gpx.utf8)))
+        XCTAssertEqual(route.stops.map(\.name), ["Curd Corner", "Two Silos"])
+        XCTAssertTrue(route.describe(RoutePoint(lat: 43.2, lon: -89.4)).text.hasSuffix("between stops 1 and 2"))
     }
 }
 

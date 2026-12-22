@@ -128,3 +128,12 @@ final class OnDeviceSearchTests: XCTestCase {
         let calibration: [Item]
     }
 }
+
+final class BundledRouteTests: XCTestCase {
+    // XcodeGen leaves .gpx files out unless project.yml lists them as resources.
+    @MainActor
+    func testAppShipsWithTheRoute() throws {
+        let route = try XCTUnwrap(AppModel().route)
+        XCTAssertEqual(route.totalMiles, 136.5, accuracy: 0.5)
+    }
+}

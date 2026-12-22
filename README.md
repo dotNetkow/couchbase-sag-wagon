@@ -9,8 +9,8 @@ with no signal, and the app helps two ways at once.
    only ever says what the app can prove ("Saved on your phone. Not sent yet." until the replicator
    confirms the push). Cancel with "I'm rolling again".
 
-The event, **Cheddar Crossing 100**, and its route are made up. This app does not contact emergency
-services.
+The event, **Cheddar Crossing 100**, is made up; the bundled route is a real 136.5-mile Wisconsin
+ride. This app does not contact emergency services.
 
 Full spec: [`REQUIREMENTS.md`](REQUIREMENTS.md). Build record: [`docs/ai-dlc/`](docs/ai-dlc/).
 
@@ -47,6 +47,10 @@ flowchart LR
 - **Requests:** the rider writes `requests`, the SAG team writes `dispatches`. Separate documents
   mean offline edits never overwrite each other. One pure function turns both into one rider status
   (`Packages/SagCore/Sources/SagCore/RequestStatus.swift`), with a unit test per row.
+- **Location:** both phones bundle the same GPX route. The rider's request carries a mile marker
+  (`"mile": 62.4`), and dispatch looks that mile up in its own copy to put a pin in Apple Maps. The
+  raw GPS fix is also sent; dispatch uses it for the pin when the rider is off route (no mile
+  marker), and to show how old the location is.
 - **Access control:** App Services functions in `appservices/` put each request in its rider's
   channel and the `sag` channel. Riders never receive another rider's location.
 
@@ -72,6 +76,16 @@ endpoint URL. Passwords are typed in the app and stored in the Keychain.
 **Licensing:** Couchbase Lite Enterprise and its Vector Search extension have their own license
 terms. They are pulled through SPM; no binaries are in this repo. Review the terms before
 distributing a build. MiniLM is Apache-2.0.
+
+### Demo location and route
+
+Demo location is on by default at mile 62.4, so the demo works indoors. Change the mile, or turn it
+off to use real GPS, in Settings. The choice is remembered between launches.
+
+To use another route, add its GPX to `SagWagon/Resources/`, then change the file name in
+`project.yml` (XcodeGen does not bundle `.gpx` files by itself), `AppModel.swift` and the route
+tests, and run `xcodegen` again. Rider and dispatch need builds with the same route. Rest stops are
+optional: waypoints named like "Stop 3: Old Creamery" give positions such as "between stops 3 and 4".
 
 ### Tests
 
