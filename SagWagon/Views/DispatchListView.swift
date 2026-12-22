@@ -82,8 +82,7 @@ struct DispatchRowView: View {
                     .buttonStyle(.borderedProminent)
                 }
                 Spacer()
-                if let loc = r.location,
-                   let url = URL(string: "http://maps.apple.com/?ll=\(loc.lat),\(loc.lon)&q=\(r.riderName.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? "Rider")") {
+                if let url = model.mapsURL(for: r) {
                     Link(destination: url) { Label("Maps", systemImage: "map") }
                 }
             }

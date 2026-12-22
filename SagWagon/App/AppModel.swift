@@ -72,7 +72,7 @@ final class AppModel: ObservableObject {
         username = defaults.string(forKey: "username") ?? "rider1"
         riderName = defaults.string(forKey: "riderName") ?? "Alex"
         bib = defaults.string(forKey: "bib") ?? "214"
-        route = Bundle.main.url(forResource: "cheddar-crossing-100", withExtension: "gpx")
+        route = Bundle.main.url(forResource: "RAW_135_Paved_Sunday_2024", withExtension: "gpx")
             .flatMap { try? Data(contentsOf: $0) }.flatMap(GPXParser.parse)
         location = LocationService(route: route)
         location.onFixWhileTracking = { [weak self] fix in Task { await self?.updateLocation(fix) } }
@@ -85,6 +85,18 @@ final class AppModel: ObservableObject {
     func positionText(for fix: GeoFix?) -> String? {
         guard let fix, let route else { return nil }
         return route.describe(RoutePoint(lat: fix.lat, lon: fix.lon)).text
+    }
+
+    /// D5: opens Apple Maps with a pin on the rider.
+    func mapsURL(for request: SagRequest) -> URL? {
+        guard let p = route?.riderPoint(for: request)
+                ?? request.location.map({ RoutePoint(lat: $0.lat, lon: $0.lon) }) else { return nil }
+        var label = "\(request.riderName) · Bib \(request.bib)"
+        if let mile = request.mile { label += String(format: " · Mile %.1f", mile) }
+        var parts = URLComponents(string: "https://maps.apple.com/")
+        parts?.queryItems = [URLQueryItem(name: "ll", value: String(format: "%.6f,%.6f", p.lat, p.lon)),
+                             URLQueryItem(name: "q", value: label)]
+        return parts?.url
     }
 
     // MARK: Startup (A2: no login, no network needed)
@@ -333,6 +345,8 @@ final class AppModel: ObservableObject {
                                      detail: top.map { "Top result: \(guides[$0]?.title ?? $0)" } ?? "No result"))
         lastSearch = nil
         keywordResults = []
+        checks.append(ReadinessCheck(title: "Route on this phone", ok: route != nil,
+                                     detail: route.map { String(format: "%.1f miles", $0.totalMiles) } ?? "Route file missing"))
         checks.append(ReadinessCheck(title: "Location allowed", ok: location.isAllowed || location.isDemo,
                                      detail: location.isDemo ? "Demo location is on" : (location.isAllowed ? "Allowed" : "Not allowed yet")))
         let syncDetail = lastSync.map { "Last sync \($0.formatted(date: .omitted, time: .shortened))" } ?? syncState.label

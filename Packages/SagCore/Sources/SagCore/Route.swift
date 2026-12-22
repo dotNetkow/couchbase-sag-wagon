@@ -72,6 +72,15 @@ public struct Route: Sendable {
         return (bestMile, bestDistance)
     }
 
+    /// Where to send the driver. Both phones carry the same GPX, so the mile
+    /// marker is enough. The raw fix is used only when there is no usable mile
+    /// (the rider is off route).
+    public func riderPoint(for request: SagRequest) -> RoutePoint? {
+        // Miles are sent rounded to 0.1, so the finish can round up slightly.
+        if let mile = request.mile, mile >= 0, mile <= totalMiles + 0.05 { return point(atMile: mile) }
+        return request.location.map { RoutePoint(lat: $0.lat, lon: $0.lon) }
+    }
+
     /// "Mile 62.4, between stops 3 and 4", or "Off route" with coordinates
     /// when more than half a mile away.
     public func describe(_ p: RoutePoint) -> RoutePosition {
