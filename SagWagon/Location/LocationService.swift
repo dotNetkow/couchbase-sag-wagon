@@ -15,6 +15,7 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
     private let manager = CLLocationManager()
     private let route: Route?
     private var tracking = false
+    private var receivingUpdates = false
     private var timer: Timer?
     private var backgroundSession: CLBackgroundActivitySession?
     var onFixWhileTracking: ((GeoFix) -> Void)?
@@ -41,20 +42,26 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
         if isDemo { applyDemoLocation(); return }
         requestPermission()
         if isAllowed { manager.requestLocation() }
+        beginUpdatesIfPossible()
     }
 
-    /// R8: start following the rider while a request is open.
+    /// R8: follow the rider while a request is open. Safe to call repeatedly.
     func startTracking() {
         guard !tracking else { return }
         tracking = true
         timer = Timer.scheduledTimer(withTimeInterval: 120, repeats: true) { [weak self] _ in
-            Task { @MainActor in
-                guard let self else { return }
-                self.refresh()
-                if self.isDemo, let fix = self.lastFix { self.onFixWhileTracking?(fix) }
-            }
+            Task { @MainActor in self?.refresh() }
         }
-        guard !isDemo, isAllowed else { return }
+        // A fix found before tracking started still belongs on the request.
+        if let lastFix { onFixWhileTracking?(lastFix) }
+        beginUpdatesIfPossible()
+    }
+
+    /// Also called when permission arrives or demo location is turned off
+    /// after tracking has started.
+    private func beginUpdatesIfPossible() {
+        guard tracking, !receivingUpdates, !isDemo, isAllowed else { return }
+        receivingUpdates = true
         manager.distanceFilter = 50
         manager.allowsBackgroundLocationUpdates = true
         manager.showsBackgroundLocationIndicator = true
@@ -64,6 +71,7 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
 
     func stopTracking() {
         tracking = false
+        receivingUpdates = false
         timer?.invalidate(); timer = nil
         manager.stopUpdatingLocation()
         manager.allowsBackgroundLocationUpdates = false
@@ -73,14 +81,16 @@ final class LocationService: NSObject, ObservableObject, CLLocationManagerDelega
     private func applyDemoLocation() {
         guard let demoMile, let route else { return }
         let p = route.point(atMile: demoMile)
-        lastFix = GeoFix(lat: p.lat, lon: p.lon, accuracyM: 5, capturedAt: Date())
+        let fix = GeoFix(lat: p.lat, lon: p.lon, accuracyM: 5, capturedAt: Date())
+        lastFix = fix
+        if tracking { onFixWhileTracking?(fix) }
     }
 
     nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
         let status = manager.authorizationStatus
         Task { @MainActor in
             self.authorization = status
-            if self.isAllowed && !self.isDemo { manager.requestLocation() }
+            if self.isAllowed && !self.isDemo { self.refresh() }
         }
     }
 

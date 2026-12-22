@@ -186,7 +186,6 @@ final class AppModel: ObservableObject {
         do {
             try await store.saveRequest(request)
             if fix == nil { userMessage = "Saved without a location. Still trying to get one." }
-            location.startTracking()
             await reloadRequests()
         } catch {
             userMessage = "Could not save the request. Try again."
@@ -267,7 +266,13 @@ final class AppModel: ObservableObject {
                 if let chosen {
                     myStatus = riderStatus(intent: chosen.intent, isPushed: try await isPushed(chosen),
                                            dispatch: chosenDispatch)
-                    if !isRequestOpen(intent: chosen.intent, dispatch: chosenDispatch) { location.stopTracking() }
+                    // Here rather than in requestSag, so tracking also resumes
+                    // when the app restarts with a request still open.
+                    if isRequestOpen(intent: chosen.intent, dispatch: chosenDispatch) {
+                        location.startTracking()
+                    } else {
+                        location.stopTracking()
+                    }
                 } else {
                     myStatus = nil
                 }
@@ -303,16 +308,33 @@ final class AppModel: ObservableObject {
 
     func signOut() {
         Keychain.deletePassword(for: username)
-        sync?.stop()
-        syncState = config.endpointURL == nil ? .notConfigured : .stopped
+        stopSync()
+        syncState = config.endpointURL == nil ? .notConfigured : .signedOut
+    }
+
+    /// Dropping `sync` makes its late state callbacks no-ops.
+    private func stopSync() {
+        let old = sync
+        sync = nil
+        old?.stop()
     }
 
     func startSyncIfConfigured() {
         guard let store else { return }
         guard let endpoint = config.endpointURL else { syncState = .notConfigured; return }
-        guard let password = Keychain.password(for: username) else { syncState = .stopped; return }
+        guard let password = Keychain.password(for: username) else {
+            // The user name may have changed: don't keep syncing as the old user.
+            stopSync()
+            syncState = .signedOut
+            return
+        }
         let sync = self.sync ?? SyncService(store: store)
-        sync.onStateChange = { [weak self] state in Task { @MainActor in self?.syncState = state } }
+        sync.onStateChange = { [weak self, weak sync] state in
+            Task { @MainActor in
+                guard let self, let sync, self.sync === sync else { return }
+                self.syncState = state
+            }
+        }
         sync.onDocumentsReplicated = { [weak self] in
             Task { @MainActor in
                 try? await self?.reloadGuides()

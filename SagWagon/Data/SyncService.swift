@@ -10,6 +10,7 @@ import os
 final class SyncService: @unchecked Sendable {
     enum State: Equatable {
         case notConfigured
+        case signedOut
         case stopped
         case connecting
         case idle
@@ -20,6 +21,7 @@ final class SyncService: @unchecked Sendable {
         var label: String {
             switch self {
             case .notConfigured: return "Sync not set up"
+            case .signedOut: return "Not signed in"
             case .stopped: return "Sync off"
             case .connecting: return "Connecting"
             case .idle: return "Up to date"
