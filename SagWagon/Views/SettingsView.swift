@@ -16,15 +16,15 @@ struct SettingsView: View {
                     Picker("Role (debug)", selection: $model.role) {
                         ForEach(AppRole.allCases) { Text($0.label).tag($0) }
                     }
-                    TextField("App Services user name", text: $model.username)
-                        .textInputAutocapitalization(.never).autocorrectionDisabled()
                     if model.role == .rider {
-                        TextField("Your name", text: $model.riderName)
-                        TextField("Bib number", text: $model.bib).keyboardType(.numberPad)
+                        LabeledField("Rider name", text: $model.riderName)
+                        LabeledField("Bib number", text: $model.bib).keyboardType(.numberPad)
                     }
                 }
                 Section {
                     Text(model.syncState.label)
+                    LabeledField("App Services user name", text: $model.username)
+                        .textInputAutocapitalization(.never).autocorrectionDisabled()
                     if model.config.endpointURL == nil {
                         Text("No endpoint configured. The app works fully offline; sync is off.")
                             .font(.footnote).foregroundStyle(.secondary)
@@ -77,6 +77,27 @@ struct SettingsView: View {
             .confirmationDialog("Delete all requests and dispatches on this phone?", isPresented: $confirmReset) {
                 Button("Reset demo", role: .destructive) { Task { await model.resetDemo() } }
             }
+        }
+    }
+}
+
+/// A text field whose label stays visible once it has a value.
+private struct LabeledField: View {
+    let label: String
+    @Binding var text: String
+
+    init(_ label: String, text: Binding<String>) {
+        self.label = label
+        _text = text
+    }
+
+    var body: some View {
+        HStack {
+            // The field takes what's left, so a long label isn't cut off.
+            Text(label).layoutPriority(1).accessibilityHidden(true)
+            TextField(label, text: $text, prompt: Text("Required"))
+                .multilineTextAlignment(.trailing)
+                .accessibilityLabel(label)
         }
     }
 }
