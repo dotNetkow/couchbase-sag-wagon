@@ -7,7 +7,12 @@ build/
 .swiftpm/
 *.xcresult
 
+# macOS
+.DS_Store
+
 # Generated / downloaded
+# Info.plist is written by XcodeGen from project.yml
+SagWagon/Info.plist
 SagWagon/Resources/MiniLM/
 tools/search_eval/.venv/
 __pycache__/
