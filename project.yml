@@ -36,11 +36,16 @@ targets:
         type: folder
         buildPhase: resources
         optional: true
-      - path: SagWagon/Resources/AppConfig.plist
-        buildPhase: resources
-        optional: true
       - path: SagWagon/Resources/AppConfig.example.plist
         buildPhase: resources
+    postCompileScripts:
+      - name: Copy AppConfig.plist if present (git-ignored)
+        basedOnDependencyAnalysis: false
+        script: |
+          SRC="$SRCROOT/SagWagon/Resources/AppConfig.plist"
+          if [ -f "$SRC" ]; then
+            cp "$SRC" "$BUILT_PRODUCTS_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH/AppConfig.plist"
+          fi
     dependencies:
       - package: CouchbaseLiteSwift
       - package: CouchbaseLiteVectorSearch

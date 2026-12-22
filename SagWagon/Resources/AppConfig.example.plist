@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Copy this file to AppConfig.plist (git-ignored) and paste your App Endpoint's
+	     public URL from Capella > App Services > App Endpoints > Connect.
+	     Leave the placeholder to run fully offline with sync off. -->
+	<key>EndpointURL</key>
+	<string>wss://YOUR-ENDPOINT.apps.cloud.couchbase.com:4984/sag-wagon</string>
+	<key>SagPhoneNumber</key>
+	<string>555-0100</string>
+	<key>EventName</key>
+	<string>Cheddar Crossing 100</string>
+</dict>
+</plist>
