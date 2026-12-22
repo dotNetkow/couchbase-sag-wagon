@@ -41,7 +41,7 @@ struct SettingsView: View {
                 Section("Location") {
                     Toggle("Demo location", isOn: $demoOn)
                     if demoOn {
-                        Stepper(String(format: "Mile %.1f", demoMile), value: $demoMile, in: 0...100, step: 0.1)
+                        Stepper(String(format: "Mile %.1f", demoMile), value: $demoMile, in: 0...(model.route?.totalMiles ?? 100), step: 0.1)
                         Text("Places you on the route for indoor demos. Clearly labeled while on.")
                             .font(.footnote).foregroundStyle(.secondary)
                     }

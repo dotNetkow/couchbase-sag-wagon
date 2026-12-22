@@ -32,11 +32,15 @@ targets:
           - "Resources/MiniLM"
           - "Resources/AppConfig.plist"
           - "Resources/AppConfig.example.plist"
+          - "Resources/*.gpx"
       - path: SagWagon/Resources/MiniLM
         type: folder
         buildPhase: resources
         optional: true
       - path: SagWagon/Resources/AppConfig.example.plist
+        buildPhase: resources
+      # XcodeGen does not treat .gpx as a resource by itself.
+      - path: SagWagon/Resources/RAW_135_Paved_Sunday_2024.gpx
         buildPhase: resources
     postCompileScripts:
       - name: Copy AppConfig.plist if present (git-ignored)

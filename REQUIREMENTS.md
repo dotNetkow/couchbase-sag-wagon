@@ -104,7 +104,7 @@ Priority: **P0** is required for the demo. **P1** is wanted. Cut P1 first.
 | D2 | P0 | Show location age and accuracy, for example "4 min ago, within 12 m". Highlight fixes older than 10 minutes. |
 | D3 | P0 | Actions in order: Confirm received, Driver on the way (with ETA), Arrived, Close. |
 | D4 | P0 | If a rider is rolling again, move the request to the top as "Stand down driver" with one tap to acknowledge. |
-| D5 | P1 | Open the rider's location in Apple Maps. |
+| D5 | P1 | Open the rider's location in Apple Maps. The pin comes from the request's mile marker and the bundled GPX. |
 
 ### Setup and safety
 
@@ -284,7 +284,7 @@ Warn clearly in that file: **the free tier turns off the cluster and App Service
 
 - Ask for location permission with a clear reason. P0 needs "While Using" only.
 - Bundle a route as GPX. Find the nearest point on it and show "Mile 62.4, between stops 3 and 4". If the rider is more than half a mile away, show "Off route" with coordinates.
-- Use a fictional event, **Cheddar Crossing 100** (placeholder name), and a made-up route until Matt supplies one. Do not use a real event's name or logo.
+- Use a fictional event, **Cheddar Crossing 100** (placeholder name), with the route Matt supplied (`RAW_135_Paved_Sunday_2024.gpx`). It has no rest stops marked, so positions read "Mile 62.4, on route". Do not use a real event's name or logo.
 - Add a debug "Demo location" setting that places the rider on the route, since the demo will run indoors. Label it clearly whenever it is on.
 
 ## 10. Milestones
