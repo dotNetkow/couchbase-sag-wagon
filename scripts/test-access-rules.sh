@@ -23,7 +23,8 @@ call() { # user pass method url [body] -> prints HTTP status
 expect() { # description expected-regex actual
   if [[ "$3" =~ ^($2)$ ]]; then echo "PASS  $1 ($3)"; else echo "FAIL  $1 (got $3, wanted $2)"; FAILS=$((FAILS+1)); fi
 }
-rev() { python3 -c "import json;print(json.load(open('/tmp/sag-body')).get('_rev',''))" 2>/dev/null; }
+# Reads return the revision as "_rev"; writes return it as "rev".
+rev() { python3 -c "import json;b=json.load(open('/tmp/sag-body'));print(b.get('_rev') or b.get('rev',''))" 2>/dev/null; }
 
 NOW=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 R1="{\"riderId\":\"rider1\",\"riderName\":\"Test\",\"bib\":\"1\",\"intent\":\"needs_help\",\"note\":\"access test\",\"createdAt\":\"$NOW\",\"updatedAt\":\"$NOW\"}"
@@ -31,7 +32,7 @@ R1="{\"riderId\":\"rider1\",\"riderName\":\"Test\",\"bib\":\"1\",\"intent\":\"ne
 expect "rider1 creates own request"            "201"     "$(call rider1 "$RIDER1_PASSWORD" PUT "$REQ/request::$ID" "$R1")"
 REV1=$(rev)
 expect "rider2 cannot read rider1's request"   "403|404" "$(call rider2 "$RIDER2_PASSWORD" GET "$REQ/request::$ID")"
-expect "rider2 cannot update rider1's request" "403|404|409" "$(call rider2 "$RIDER2_PASSWORD" PUT "$REQ/request::$ID?rev=$REV1" "${R1/access test/hijack}")"
+expect "rider2 cannot update rider1's request" "403|404" "$(call rider2 "$RIDER2_PASSWORD" PUT "$REQ/request::$ID?rev=$REV1" "${R1/access test/hijack}")"
 expect "rider2 cannot create a request as rider1" "403"  "$(call rider2 "$RIDER2_PASSWORD" PUT "$REQ/request::$ID-x" "$R1")"
 R1MOVED="${R1/\"riderId\":\"rider1\"/\"riderId\":\"rider2\"}"
 expect "rider1 cannot change riderId"          "403"     "$(call rider1 "$RIDER1_PASSWORD" PUT "$REQ/request::$ID?rev=$REV1" "$R1MOVED")"

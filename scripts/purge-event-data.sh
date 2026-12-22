@@ -10,15 +10,22 @@ set -a; source appservices/.env; set +a
 BASE="${APP_ENDPOINT_URL%/}"
 for coll in dispatches requests; do
   URL="$BASE.sag.$coll"
-  curl -fsS -u "sag1:$SAG1_PASSWORD" "$URL/_all_docs" > /tmp/sag-all.json
-  python3 - "$URL" <<'PY' > /tmp/sag-bulk.json
-import json, sys
-rows = json.load(open('/tmp/sag-all.json')).get('rows', [])
-print(json.dumps({"docs": [{"_id": r["id"], "_rev": r["value"]["rev"], "_deleted": True} for r in rows]}))
+  # _all_docs is closed to app users on Capella App Endpoints; the changes feed
+  # lists the same documents with their current revision.
+  curl -fsS -u "sag1:$SAG1_PASSWORD" "$URL/_changes?since=0" > /tmp/sag-all.json
+  python3 - <<'PY' > /tmp/sag-bulk.json
+import json
+rows = json.load(open('/tmp/sag-all.json')).get('results', [])
+docs = [{"_id": r["id"], "_rev": r["changes"][0]["rev"], "_deleted": True}
+        for r in rows
+        if not r.get("deleted") and not r["id"].startswith("_user/") and r.get("changes")]
+print(json.dumps({"docs": docs}))
 PY
   N=$(python3 -c "import json;print(len(json.load(open('/tmp/sag-bulk.json'))['docs']))")
   if [ "$N" -gt 0 ]; then
-    curl -fsS -u "sag1:$SAG1_PASSWORD" -H 'Content-Type: application/json' -X POST --data @/tmp/sag-bulk.json "$URL/_bulk_docs" >/dev/null
+    curl -fsS -u "sag1:$SAG1_PASSWORD" -H 'Content-Type: application/json' -X POST --data @/tmp/sag-bulk.json "$URL/_bulk_docs" > /tmp/sag-result.json
+    # _bulk_docs answers 201 even when single documents fail, so check each one.
+    python3 -c "import json,sys;bad=[r for r in json.load(open('/tmp/sag-result.json')) if 'error' in r];[print('FAILED',r.get('id'),r.get('error'),r.get('reason'),file=sys.stderr) for r in bad];sys.exit(1 if bad else 0)"
   fi
   echo "Deleted $N $coll"
 done

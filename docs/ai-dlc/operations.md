@@ -50,4 +50,4 @@ Hour before:
 - 2026-12-16: Test Function panel results: guides as sag1 (role sag) -> channel `!`; guides as rider1 -> 403 missing role; requests by owner -> channels rider-rider1, sag; requests by rider2 -> 403 wrong user; bad intent -> 403; dispatch by rider1 -> 403 missing role; dispatch by sag1 -> channels rider-rider1, sag.
 - 2026-12-16: Created App Role `sag` with admin channel `sag` on requests and dispatches.
 - 2026-12-16: App users need passwords, which Claude does not type. Asked Matt to enter them for rider1, rider2, sag1.
-- Pending: resync guides (they were imported under the default function, channel `guides`) so they land in `!`.
+- 2026-12-20: Guides resync confirmed done. Checked through the Couchbase MCP server (read-only): all 40 guides in `sag.guides` are in channel `!`, and their IDs match `guides.json`.
