@@ -18,7 +18,6 @@ struct RiderHomeView: View {
                     }
                     searchBox
                     if let outcome = model.lastSearch {
-                        if outcome.showInjuryBanner { Call911Banner() }
                         if outcome.noGoodMatch {
                             NoGoodMatchCard()
                         } else {
@@ -32,7 +31,6 @@ struct RiderHomeView: View {
                         Text(String(format: "Searched on this phone in %.0f ms", outcome.milliseconds))
                             .font(.caption).foregroundStyle(.secondary)
                     }
-                    EmergencyFooter()
                 }
                 .padding()
             }

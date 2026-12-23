@@ -40,7 +40,7 @@ autonomous run Matt asked for on 2026-12-15 (see `inception.md`) and Matt has no
 
 ## D-005 Product logic in a separate Swift package (`Packages/SagCore`)
 
-- Status function, dispatch ordering, ranking, cutoff, mile marker, 911 list. No SwiftUI or
+- Status function, dispatch ordering, ranking, cutoff, mile marker. No SwiftUI or
   Couchbase types (section 15). Tested with `swift test` on macOS.
 - Approved by: follows section 15 (Matt).
 

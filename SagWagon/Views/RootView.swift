@@ -28,37 +28,6 @@ struct RootView: View {
     }
 }
 
-/// Shown on every rider screen (A3).
-struct EmergencyFooter: View {
-    var body: some View {
-        Label(emergencyDisclaimer, systemImage: "cross.case")
-            .font(.footnote)
-            .foregroundStyle(.secondary)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .accessibilityLabel(emergencyDisclaimer)
-    }
-}
-
-/// A4: shown above all results when the text suggests injury or illness.
-struct Call911Banner: View {
-    var body: some View {
-        Link(destination: URL(string: "tel://911")!) {
-            HStack(spacing: 12) {
-                Image(systemName: "phone.fill").font(.title2)
-                VStack(alignment: .leading) {
-                    Text("Call 911").font(.title2.bold())
-                    Text(InjuryCheck.bannerText).font(.body)
-                }
-                Spacer()
-            }
-            .padding()
-            .foregroundStyle(.white)
-            .background(Color.red, in: RoundedRectangle(cornerRadius: 14))
-        }
-        .accessibilityLabel("Call 911. \(InjuryCheck.bannerText)")
-    }
-}
-
 /// Demo location must be labeled clearly whenever it is on (section 9).
 struct DemoLocationBadge: View {
     @EnvironmentObject var model: AppModel

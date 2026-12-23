@@ -73,7 +73,6 @@ struct RequestSagSheet: View {
                     }
                     DemoLocationBadge()
                 }
-                Section { EmergencyFooter() }
             }
             .navigationTitle("Request SAG")
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }

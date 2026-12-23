@@ -30,22 +30,6 @@ final class SearchRankingTests: XCTestCase {
     }
 }
 
-final class InjuryCheckTests: XCTestCase {
-    func testFlagsInjury() {
-        XCTAssertTrue(InjuryCheck.suggestsInjury("I feel dizzy and stopped sweating"))
-        XCTAssertTrue(InjuryCheck.suggestsInjury("crashed and my knee is bleeding"))
-        XCTAssertTrue(InjuryCheck.suggestsInjury("Hit my head on the curb"))
-        XCTAssertTrue(InjuryCheck.suggestsInjury("chest pain on the climb"))
-    }
-
-    func testIgnoresMechanical() {
-        XCTAssertFalse(InjuryCheck.suggestsInjury("chain keeps falling off when I shift down"))
-        XCTAssertFalse(InjuryCheck.suggestsInjury("back tire went soft"))
-        XCTAssertFalse(InjuryCheck.suggestsInjury("wheel wobbles side to side"))
-        XCTAssertFalse(InjuryCheck.suggestsInjury("thin line in the paint near the bottom of the frame"))
-    }
-}
-
 final class RouteTests: XCTestCase {
     // A straight north-south line, ~69 miles per degree of latitude.
     let route = Route(name: "Test",

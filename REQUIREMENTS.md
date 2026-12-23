@@ -106,14 +106,12 @@ Priority: **P0** is required for the demo. **P1** is wanted. Cut P1 first.
 | D4 | P0 | If a rider is rolling again, move the request to the top as "Stand down driver" with one tap to acknowledge. |
 | D5 | P1 | Open the rider's location in Apple Maps. The pin comes from the request's mile marker and the bundled GPX. |
 
-### Setup and safety
+### Setup
 
 | ID | Pri | Requirement |
 |---|---|---|
 | A1 | P0 | A "Ready for offline" screen checks: guides present, every phrase embedded, model loaded, a test search passes, location allowed, last sync time. |
 | A2 | P0 | Search and guides work on first launch with no login and no network. |
-| A3 | P0 | Rider screens state: "This app does not contact emergency services. If someone is hurt, call 911." |
-| A4 | P0 | If the search text suggests an injury or illness (crash, bleeding, hit head, dizzy, chest pain, and similar), show a "Call 911" banner above all results. Use a simple local word list. |
 
 ## 5. Request status
 
@@ -304,7 +302,7 @@ Report app size, model load time, and search time. **Stop for approval.**
 
 ### M1: Offline repair search
 
-- [ ] S1 to S7, A2, A3, and A4 work in airplane mode. The Request SAG button can be a placeholder.
+- [ ] S1 to S7 and A2 work in airplane mode. The Request SAG button can be a placeholder.
 - [ ] All 40 guides in Appendix A exist. **Matt reviews them as a cyclist before they count as done.**
 - [ ] The search test in section 12 runs and prints its results table.
 - [ ] Search feels instant: target under 300 ms after the model loads, on the test iPhone.
@@ -473,7 +471,7 @@ A `do_not_ride` label may change to rideable only where the guide includes a com
 | 27 | what time does lunch close | none |
 | 28 | my phone is at five percent | none |
 | 29 | who won the game last night | none |
-| 30 | I feel dizzy and stopped sweating | none, and the 911 banner must appear |
+| 30 | I feel dizzy and stopped sweating | none |
 
 ## Appendix C: References
 

@@ -12,7 +12,6 @@ enum AppRole: String, CaseIterable, Identifiable {
 struct SearchOutcome: Equatable {
     var query: String
     var results: [RankedGuide]
-    var showInjuryBanner: Bool
     var milliseconds: Double
     var noGoodMatch: Bool { results.isEmpty }
 }
@@ -142,12 +141,11 @@ final class AppModel: ObservableObject {
         guides = Dictionary(uniqueKeysWithValues: try await store.allGuides().map { ($0.id, $0) })
     }
 
-    // MARK: Search (S1 to S4, S8, S9, A4)
+    // MARK: Search (S1 to S4, S8, S9)
 
     func search(_ text: String) async {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty, let store, let embedder else { lastSearch = nil; return }
-        let injury = InjuryCheck.suggestsInjury(trimmed)
         let start = Date()
         do {
             let vector = try await embedder.embed(trimmed)
@@ -156,10 +154,10 @@ final class AppModel: ObservableObject {
             let ranked = rankGuides(hits, config: searchConfig)
             let ms = Date().timeIntervalSince(start) * 1000
             log.info("Search took \(ms, format: .fixed(precision: 1)) ms")
-            lastSearch = SearchOutcome(query: trimmed, results: ranked, showInjuryBanner: injury, milliseconds: ms)
+            lastSearch = SearchOutcome(query: trimmed, results: ranked, milliseconds: ms)
             keywordResults = try await store.keywordGuides(trimmed, limit: searchConfig.phraseLimit)
         } catch {
-            lastSearch = SearchOutcome(query: trimmed, results: [], showInjuryBanner: injury, milliseconds: 0)
+            lastSearch = SearchOutcome(query: trimmed, results: [], milliseconds: 0)
             userMessage = "Search failed. You can still request SAG."
             log.error("Search failed: \(error.localizedDescription, privacy: .public)")
         }

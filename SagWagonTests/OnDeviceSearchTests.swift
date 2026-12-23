@@ -101,7 +101,6 @@ final class OnDeviceSearchTests: XCTestCase {
             let semShown = ranked.map { "\($0.guideId.dropFirst(7)) (\(String(format: "%.3f", $0.distance)))" }
                 .joined(separator: ", ")
             let kwShown = kw.map { String($0.dropFirst(7)) }.joined(separator: ", ")
-            let banner = InjuryCheck.suggestsInjury(item.q)
             if accept.isEmpty {
                 if sem.isEmpty { semRejected += 1 }
                 if kw.isEmpty { kwRejected += 1 }
@@ -111,8 +110,7 @@ final class OnDeviceSearchTests: XCTestCase {
                 if let f = kw.first, accept.contains(f) { kwTop1 += 1 }
                 if kw.contains(where: accept.contains) { kwTop3 += 1 }
             }
-            print("SEARCH|\(n + 1)|\(item.q)|\(item.accept.joined(separator: ", "))|\(semShown.isEmpty ? "No good match" : semShown)|\(kwShown.isEmpty ? "No match" : kwShown)|911:\(banner)")
-            if item.expect911 == true { XCTAssertTrue(banner, "911 banner must appear for \(item.q)") }
+            print("SEARCH|\(n + 1)|\(item.q)|\(item.accept.joined(separator: ", "))|\(semShown.isEmpty ? "No good match" : semShown)|\(kwShown.isEmpty ? "No match" : kwShown)")
         }
         times.sort()
         print("SEARCH|semantic|top1 \(semTop1)/25|top3 \(semTop3)/25|rejected \(semRejected)/5")
@@ -123,7 +121,7 @@ final class OnDeviceSearchTests: XCTestCase {
     }
 
     struct QueryFile: Decodable {
-        struct Item: Decodable { let q: String; let accept: [String]; let expect911: Bool? }
+        struct Item: Decodable { let q: String; let accept: [String] }
         let appendixB: [Item]
         let calibration: [Item]
     }

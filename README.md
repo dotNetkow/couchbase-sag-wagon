@@ -10,7 +10,7 @@ with no signal, and the app helps two ways at once.
    confirms the push). Cancel with "I'm rolling again".
 
 The event, **Cheddar Crossing 100**, is made up; the bundled route is a real 136.5-mile Wisconsin
-ride. This app does not contact emergency services.
+ride.
 
 Full spec: [`REQUIREMENTS.md`](REQUIREMENTS.md). Build record: [`docs/ai-dlc/`](docs/ai-dlc/).
 
@@ -90,7 +90,7 @@ optional: waypoints named like "Stop 3: Old Creamery" give positions such as "be
 ### Tests
 
 ```sh
-cd Packages/SagCore && swift test        # status table, dispatch list, mile marker, ranking, 911 words
+cd Packages/SagCore && swift test        # status table, dispatch list, mile marker, ranking
 xcodebuild test -project SagWagon.xcodeproj -scheme SagWagon \
   -destination 'platform=iOS Simulator,name=iPhone 16'   # M0 checks + search quality on CBL
 python3 tools/search_eval/eval.py        # quick semantic check / cutoff calibration (needs sentence-transformers)
@@ -107,7 +107,6 @@ keyword, with every miss.
 ## Known limits
 
 - Location is GPS only; no offline map tiles or directions.
-- The 911 banner is a simple word list. It errs toward showing.
 - "Reset demo" clears this phone only; `scripts/purge-event-data.sh` clears the server.
 - Free tier Capella pauses after 72 hours idle; see the warning in `docs/capella-setup.md`.
 - Background location + replication (R8) needs testing on a device.

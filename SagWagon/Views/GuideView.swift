@@ -43,7 +43,6 @@ struct GuideView: View {
                     .accessibilityLabel("Step \(i + 1). \(step)")
                     Divider()
                 }
-                EmergencyFooter()
             }
             .padding()
         }

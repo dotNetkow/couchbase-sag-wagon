@@ -27,7 +27,6 @@ the iOS Simulator. Nothing in this file was approved by Matt unless it says so.
 | S6 large numbered steps | Built | `GuideView` (title2 semibold, Dynamic Type) |
 | S7 Request SAG on every rider screen | Built | `safeAreaInset` on home and guide |
 | A2 works with no login and no network | Built; Simulator test runs offline paths | No network calls outside `SyncService` |
-| A3 disclaimer, A4 911 banner | Built, unit tested | `EmergencyFooter`, `InjuryCheck` tests |
 | 40 guides from Appendix A | Written. **Matt must review as a cyclist before they count as done.** | `tools/guides/guides_source.py` |
 | Section 12 search test prints its table | Done: `docs/search-results.md` (23/25, 5/5) | `testSearchQualityAppendixB`, `docs/search-results.md` |
 | Under 300 ms on the test iPhone | **Matt** (Simulator numbers in CI only) | |

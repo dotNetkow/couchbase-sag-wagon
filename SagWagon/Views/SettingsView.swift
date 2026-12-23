@@ -122,7 +122,6 @@ struct ReadyView: View {
                     }
                     .accessibilityElement(children: .combine)
                 }
-                Section { EmergencyFooter() }
             }
             .navigationTitle("Ready for offline")
             .toolbar {

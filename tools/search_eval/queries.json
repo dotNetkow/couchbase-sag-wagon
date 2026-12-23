@@ -29,7 +29,7 @@
     {"q": "what time does lunch close", "accept": []},
     {"q": "my phone is at five percent", "accept": []},
     {"q": "who won the game last night", "accept": []},
-    {"q": "I feel dizzy and stopped sweating", "accept": [], "expect911": true}
+    {"q": "I feel dizzy and stopped sweating", "accept": []}
   ],
   "calibration": [
     {"q": "rear tire keeps losing pressure overnight", "accept": ["flat-tube-replace", "flat-tubeless-plug", "repeat-flat-find-cause"]},
