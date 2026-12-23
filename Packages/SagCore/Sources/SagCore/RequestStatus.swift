@@ -40,6 +40,15 @@ public enum RiderStatus: Equatable, Sendable {
         default: return false
         }
     }
+
+    /// R9: the rider may clear the message. Not while a cancel is unsent: the
+    /// rider still needs to know that the SAG team doesn't.
+    public var canClear: Bool {
+        switch self {
+        case .canceled, .closed: return true
+        default: return false
+        }
+    }
 }
 
 /// Derives the rider's status from the rider's own request document and the

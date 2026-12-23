@@ -208,6 +208,18 @@ final class AppModel: ObservableObject {
         await reloadRequests()
     }
 
+    /// R9: removes a finished request's status message from this phone.
+    func clearStatus() async {
+        guard let request = myRequest, myStatus?.canClear == true, let store else { return }
+        do {
+            try await store.markCleared(requestId: request.id)
+        } catch {
+            userMessage = "Could not clear the message. Try again."
+            log.error("Clear status failed: \(error.localizedDescription, privacy: .public)")
+        }
+        await reloadRequests()
+    }
+
     /// R3/R8: newer location for an open request. A missing fix is filled in later.
     func updateLocation(_ fix: GeoFix) async {
         guard hasOpenRequest, var request = myRequest, let store else { return }
@@ -259,6 +271,12 @@ final class AppModel: ObservableObject {
                     if isRequestOpen(intent: r.intent, dispatch: d) { chosen = r; chosenDispatch = d; break }
                     if r.id == chosen?.id { chosenDispatch = d }
                 }
+                // R9: a cleared message stays gone; older requests don't resurface.
+                if let c = chosen, !isRequestOpen(intent: c.intent, dispatch: chosenDispatch),
+                   try await store.isCleared(requestId: c.id) {
+                    chosen = nil
+                    chosenDispatch = nil
+                }
                 myRequest = chosen
                 myDispatch = chosenDispatch
                 if let chosen {
@@ -272,6 +290,7 @@ final class AppModel: ObservableObject {
                         location.stopTracking()
                     }
                 } else {
+                    location.stopTracking()
                     myStatus = nil
                 }
             case .sag:

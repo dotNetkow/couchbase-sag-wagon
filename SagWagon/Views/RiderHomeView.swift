@@ -10,11 +10,19 @@ struct RiderHomeView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
+            // A List, not a ScrollView, for the status card's swipe action.
+            List {
+                Group {
                     DemoLocationBadge()
                     if model.myRequest != nil, model.myStatus != nil {
                         RequestStatusCard()
+                            .swipeActions(edge: .trailing) {
+                                if model.myStatus?.canClear == true {
+                                    Button("Delete", systemImage: "trash", role: .destructive) {
+                                        Task { await model.clearStatus() }
+                                    }
+                                }
+                            }
                     }
                     searchBox
                     if let outcome = model.lastSearch {
@@ -24,7 +32,7 @@ struct RiderHomeView: View {
                             ForEach(outcome.results, id: \.guideId) { r in
                                 if let guide = model.guides[r.guideId] {
                                     NavigationLink(value: guide.id) { GuideRow(guide: guide) }
-                                        .buttonStyle(.plain)
+                                        .navigationLinkIndicatorVisibility(.hidden)
                                 }
                             }
                         }
@@ -32,8 +40,11 @@ struct RiderHomeView: View {
                             .font(.caption).foregroundStyle(.secondary)
                     }
                 }
-                .padding()
+                .listRowSeparator(.hidden)
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets(top: 8, leading: 16, bottom: 8, trailing: 16))
             }
+            .listStyle(.plain)
             .navigationTitle("What's wrong?")
             .navigationDestination(for: String.self) { id in
                 if let guide = model.guides[id] { GuideView(guide: guide) }

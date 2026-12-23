@@ -261,6 +261,20 @@ actor DataStore {
         try localMeta.document(id: "pushed::" + requestId)?.string(forKey: "revisionID")
     }
 
+    // MARK: Cleared status messages (R9)
+
+    /// Local only: a rider may not delete requests on the server, and the SAG
+    /// team keeps the record.
+    func markCleared(requestId: String) throws {
+        let doc = MutableDocument(id: "cleared::" + requestId)
+        doc.setString(SagDate.format(Date()), forKey: "at")
+        try localMeta.save(document: doc)
+    }
+
+    func isCleared(requestId: String) throws -> Bool {
+        try localMeta.document(id: "cleared::" + requestId) != nil
+    }
+
     func lastSyncTime() throws -> Date? {
         try localMeta.document(id: "sync")?.string(forKey: "lastIdle").flatMap(SagDate.parse)
     }

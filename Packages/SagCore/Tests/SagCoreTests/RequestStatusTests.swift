@@ -84,6 +84,16 @@ final class RequestStatusTests: XCTestCase {
         XCTAssertEqual(riderStatus(intent: .needsHelp, isPushed: false, dispatch: dispatch(.received)), .received)
     }
 
+    // R9: only a finished request that the SAG team knows about can be cleared.
+    func testCanClear() {
+        XCTAssertTrue(RiderStatus.canceled.canClear)
+        XCTAssertTrue(RiderStatus.closed.canClear)
+        for s: RiderStatus in [.savedNotSent, .sentWaiting, .received, .arrived, .cancelSavedNotSent,
+                               .enRoute(etaMinutes: nil, updatedAt: Date())] {
+            XCTAssertFalse(s.canClear, "\(s)")
+        }
+    }
+
     func testOpenRequest() {
         XCTAssertTrue(isRequestOpen(intent: .needsHelp, dispatch: nil))
         XCTAssertTrue(isRequestOpen(intent: .needsHelp, dispatch: dispatch(.enRoute)))

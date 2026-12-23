@@ -95,6 +95,7 @@ Priority: **P0** is required for the demo. **P1** is wanted. Cut P1 first.
 | R6 | P0 | "I'm rolling again" cancels the request. If offline, say the SAG team does not know yet. |
 | R7 | P0 | A rider can have only one open request. |
 | R8 | P1 | While a request is open, update location after 50 m of movement or every 2 minutes, including with the screen locked. Stop when the request closes. |
+| R9 | P1 | The rider can swipe left on a canceled or closed status message and delete it. This clears it on the phone only; the SAG team keeps the record. |
 
 ### SAG dispatch
 
